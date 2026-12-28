@@ -1,43 +1,52 @@
-# <이름>
+# <name>
 
-- 날짜: YYYY-MM-DD
-- 종류: 새 기능 (기본 / 꼼꼼히)
-- 상태: 기획 중 / 승인됨 / 만드는 중 / 검사 중 / 끝
+- Date: YYYY-MM-DD
+- Kind: new feature (normal / thorough)
+- State: planning / approved / building / checking / done
 
-## 목표
+## Goal
 
-무엇을, 누가 쓰려고, 왜 만드는지 2~3줄.
+What it is, who it is for and why, in 2 or 3 lines.
 
-## 조사 요약
+## Research summary
 
-- 사실 (근거: 파일:줄 또는 주소)
+- fact (source: file:line or address)
 
-## 정한 것
+- What is current and used here: trend (date, source) → how it shows up. "None" with the reason if nothing fits
 
-승인: YYYY-MM-DD
+## Decisions
 
-- 고른 방법과 이유:
-- 고르지 않은 방법과 이유:
-- 쓸 스킬: 사용자가 고른 것만. 없으면 "없음"
-- 디자인 방향: 화면이 있을 때만
-- 이번에 안 하는 것:
+Approved: YYYY-MM-DD
 
-## 시작할 때 있던 변경
+- Chosen approach and why:
+- Approaches not chosen and why:
+- Skills to use: installed ones that fit and the user did not turn down. Name and full path of the `SKILL.md`. "None" if there are none
+- Design direction: only if there is a screen or text for people. One thing that could only belong to this product, how the product itself is shown, what each part looks like
+- Left to `maker`: such as drawing details, spacing and sizes
+- Decided without asking (shown to the user after building):
+- Not doing this time:
 
-만들기 전부터 저장하지 않은 채로 있던 파일. 리뷰에서 뺀다. 없으면 "없음".
+## Expert checks
 
-## 조각
+- Field:
+- 3 to 5 things an experienced person in this field always takes care of (so that they can be run or seen; add the source if you looked it up):
 
-### 조각 1: <이름>
+## Already changed at the start
 
-- [ ] 끝
-- 만들 것:
-- 건드릴 파일:
-- "다 됐다"의 기준 (실행해서 확인할 수 있게):
-  - 예: `node cli.js add 우유`를 실행하면 목록에 "우유"가 나온다
+Files with unsaved changes from before this work. Left out of the review. "None" if there are none.
 
-## 기록
+## Pieces
 
-에이전트를 부를 때마다 한 줄씩 적는다. 세션이 끊겨도 여기부터 이어 간다.
+### Piece 1: <name>
 
-- scout: 끝
+- [ ] done
+- Build:
+- Files to touch:
+- Done means (can be run and seen):
+  - e.g. after `node cli.js add milk`, the list shows "milk"
+
+## Log
+
+One line for every agent call. If the session breaks off, continue from here.
+
+- scout: done

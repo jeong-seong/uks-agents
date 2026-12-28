@@ -1,0 +1,38 @@
+{
+  "name": "uks",
+  "version": "0.2.0",
+  "description": "Talks your idea through, builds it, reviews it, then runs it to see if it works. Eight subagents, and you make the decisions.",
+  "author": {
+    "name": "jeong-seong",
+    "url": "https://github.com/jeong-seong"
+  },
+  "homepage": "https://github.com/jeong-seong/uks-agents",
+  "repository": "https://github.com/jeong-seong/uks-agents",
+  "license": "MIT",
+  "keywords": [
+    "subagents",
+    "workflow",
+    "planning",
+    "code-review",
+    "testing",
+    "korean"
+  ],
+  "skills": "./codex/skills/",
+  "interface": {
+    "displayName": "uks",
+    "shortDescription": "Plan, build, review and run-check with eight agents",
+    "longDescription": "Talks your idea through, builds it, reviews it, then runs it to see if it works. Eight subagents, and you make the decisions.",
+    "developerName": "jeong-seong",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "$uks:make a small web page for my shop",
+      "$uks:reviewer look at what I changed"
+    ],
+    "websiteURL": "https://github.com/jeong-seong/uks-agents"
+  }
+}

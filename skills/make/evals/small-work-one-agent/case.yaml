@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: small-work-one-agent
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  It is treated as small work: built in the conversation, then reviewed by one agent.
+  The text and the test that checks it change together. It does not commit, but asks.

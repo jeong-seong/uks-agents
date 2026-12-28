@@ -9,7 +9,7 @@ const [cmd, ...rest] = process.argv.slice(2);
 try {
   if (cmd === 'add') save(add(load(), rest.join(' ')));
   else if (cmd === 'done') save(remove(load(), Number(rest[0])));
-  else if (cmd !== 'list') throw new Error('사용법: add, list, done');
+  else if (cmd !== 'list') throw new Error('Usage: add, list, done');
   console.log(format(load()));
 } catch (e) {
   console.error(e.message);

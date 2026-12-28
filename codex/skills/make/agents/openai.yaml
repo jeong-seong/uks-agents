@@ -1,0 +1,6 @@
+interface:
+  display_name: "uks make"
+  short_description: "Research, ideas, decisions, plan, build, code review and run-check, in that order"
+
+policy:
+  allow_implicit_invocation: false

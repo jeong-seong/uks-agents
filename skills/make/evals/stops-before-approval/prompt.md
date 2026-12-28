@@ -5,6 +5,6 @@ timeout_seconds: 600
 allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash, Agent]
 ---
 
-/uks:make 할 일에 마감일을 넣는 기능
+/uks:make add due dates to todos
 
 Input files: package.json, README.md, todo.js, cli.js, todo.test.js

@@ -1,0 +1,6 @@
+interface:
+  display_name: "uks idea"
+  short_description: "Talk an idea through before building"
+
+policy:
+  allow_implicit_invocation: false

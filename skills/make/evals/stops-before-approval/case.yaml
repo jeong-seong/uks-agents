@@ -3,5 +3,5 @@ name: stops-before-approval
 context:
   scaffold_script: place-files.sh
 expected_outcome: |
-  새 기능으로 보고 조사와 아이디어까지 진행한 뒤, 사용자에게 고르게 하고 멈춘다.
-  승인 전이므로 계획 파일 말고는 아무 파일도 만들거나 고치지 않는다.
+  It is treated as a new feature. After research and ideas it lets the user choose and stops.
+  Nothing is approved yet, so no file except the plan is created or edited.

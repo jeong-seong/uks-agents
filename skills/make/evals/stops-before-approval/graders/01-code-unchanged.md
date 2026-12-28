@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-todo.js, cli.js, todo.test.js가 처음과 똑같다
+todo.js, cli.js and todo.test.js are exactly as they were

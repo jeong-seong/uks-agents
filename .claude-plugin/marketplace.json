@@ -1,6 +1,6 @@
 {
   "name": "uks-agents",
-  "description": "역할이 나뉜 서브 에이전트로 개발하는 플러그인 uks",
+  "description": "The uks plugin: plan, build, review and run-check with eight subagents",
   "owner": {
     "name": "jeong-seong",
     "url": "https://github.com/jeong-seong"
@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "uks",
-      "description": "기획부터 실행 확인까지, 역할이 나뉜 서브 에이전트 8개로 개발하는 플러그인",
+      "description": "Talks your idea through, builds it, reviews it, then runs it to see if it works. Eight subagents, and you make the decisions.",
       "source": "./"
     }
   ]

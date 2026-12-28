@@ -1,0 +1,40 @@
+# Using uks in Codex
+
+The files in `skills/` and `agents/` were written for Claude Code. Everything in them applies here too. Only the names of the tools are different. Read them with this list.
+
+| In the files | In Codex |
+|---|---|
+| `$ARGUMENTS` | what the user wrote after the skill name |
+| `/uks:make`, `/uks:idea` and so on | `$uks:make`, `$uks:idea` and so on. Write it this way when you mention one to the user |
+| `${CLAUDE_PLUGIN_ROOT}` | the folder above this one, which holds `agents/`, `skills/` and `codex/` |
+| `${CLAUDE_SKILL_DIR}` | the folder of the `SKILL.md` you are reading inside `skills/`, not the short one inside `codex/skills/` |
+| the `Agent` tool with `subagent_type: uks:<name>` | `spawn_agent`, as described below |
+| the `Skill` tool | read the `SKILL.md` of that skill and follow it |
+| the frontmatter between the `---` lines | settings for Claude Code. Skip it, except for what "Calling agents" below says |
+
+## Calling agents
+
+By calling this skill the user has asked for these agents. You do not need to ask again.
+
+- Use `spawn_agent` with `fork_turns: "none"`, so that the agent starts fresh and does not carry this whole conversation.
+- The agent knows nothing about its role. Start the message with this, with the full path filled in: "Read `<full path>/agents/<name>.md` completely and work the way it says. Skip the part between the `---` lines." Then give the task, exactly as `skills/make/SKILL.md` describes: the plan file, the piece, the files, how to run it, the language to answer in, and today's date if it searches the web.
+- Every agent except `maker` only looks. Add to its message: "Do not create, edit or delete any file in the project."
+- Model: `scout`, `plan-checker`, `tester` and `guard` do well on a smaller, faster model. Take a current one from the list `spawn_agent` offers and set the reasoning effort to `medium`. Leave the model out for `idea`, `maker`, `reviewer` and `debugger`, so that they run on the user's model. If no list is offered, leave it out for all of them.
+- When agents should work at the same time, spawn them one after the other without waiting in between, and only then use `wait_agent`. Give it a long timeout, such as 5 minutes, because it returns as soon as there is an answer. Short waits in a loop only cost tokens.
+- To let an agent continue, or to have the same one look at a fix, use `followup_task`. Do not spawn a new one for that.
+- An agent cannot spawn agents of its own. If it returns a question, answer it yourself or ask the user.
+
+**If there is no `spawn_agent`,** do the work of each role yourself, one after the other. Read the role's file right before, and for a check read the changed files again from the disk instead of relying on what you remember. Say in the final report that no separate agent checked it.
+
+## Skills
+
+Official means something else here. **Use OpenAI's own skills, not Claude's plugins.** This replaces every part of the files that speaks of the official plugin list, of Anthropic's plugins by name, or of `/plugin install`. Do not recommend or use those in Codex.
+
+- Already there: the skills that come with Codex, in `~/.codex/skills/.system/`. The user's own skills are in `~/.codex/skills/`, `~/.agents/skills/` and `.agents/skills/` of the project.
+- To install: the list at https://github.com/openai/skills/tree/main/skills/.curated. The user types `$skill-installer NAME`. Read a skill's `SKILL.md` there before you recommend it, and name it only if it would clearly help with this job.
+- Use one where it fits a step: `imagegen` for pictures, `playwright` or `screenshot` to look at a screen, `security-best-practices` when `guard` has to look at Python, JavaScript, TypeScript or Go. If it is not installed, do the step without it.
+- When `scout` is asked to recommend skills, put this in its message: "Look at the skills in the Codex folders and in `openai/skills` first, then on GitHub for skills that work in Codex. Leave out Claude plugins."
+
+## Looking at a screen
+
+Take screenshots with whatever is there: a browser tool, an installed Chrome or Edge with `--headless --screenshot`, or Playwright if the project has it. If nothing works, say under "Not checked" that the screen was not seen.

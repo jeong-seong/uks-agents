@@ -1,0 +1,6 @@
+interface:
+  display_name: "uks debugger"
+  short_description: "Find the cause of a bug"
+
+policy:
+  allow_implicit_invocation: false

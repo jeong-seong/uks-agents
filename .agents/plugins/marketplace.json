@@ -1,0 +1,20 @@
+{
+  "name": "uks-agents",
+  "interface": {
+    "displayName": "uks"
+  },
+  "plugins": [
+    {
+      "name": "uks",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

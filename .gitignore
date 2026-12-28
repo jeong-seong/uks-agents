@@ -1,4 +1,4 @@
-# 시험 결과와 비밀 파일은 올리지 않는다
+# Test results and secret files stay out of the repository
 evals/results/
 *-workspace/
 .env

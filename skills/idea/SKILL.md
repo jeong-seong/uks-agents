@@ -1,16 +1,23 @@
 ---
 name: idea
-description: 만들기 전에 방향이 서로 다른 아이디어를 3~5개 낸다. 만들지는 않는다.
-argument-hint: "<만들 것이나 고민>"
-context: fork
-agent: uks:idea
-background: false
+description: Talk an idea through before building. Shows what is current, brings 3 to 5 alternatives each round and keeps asking until you pick. Builds nothing.
+argument-hint: "<what to build, or the problem>"
 disable-model-invocation: true
 ---
 
-아래 내용으로 아이디어를 낸다.
+Talk the following through with the user until they have picked a direction.
 
-만들 것이나 고민: $ARGUMENTS
+What to build, or the problem: $ARGUMENTS
 
-- 위가 비어 있으면 아이디어를 내지 말고, 무엇을 만들고 싶은지 알려 달라고 답한다.
-- 프로젝트 폴더에 README가 있으면 그것만 읽고 어떤 프로젝트인지 참고한다.
+- If that is empty, ask what they want to build and stop there.
+- If the project folder has a README, read only that to see what kind of project this is.
+- Read `${CLAUDE_SKILL_DIR}/../make/idea-talk.md` and work by it.
+- Write in the user's language, in plain words.
+- Do not create or edit files, and do not write code.
+
+When they have picked, end with this, and nothing after it:
+
+- what it is, in one line
+- who it is for and what they do with it
+- what was decided, and what was turned down
+- the command to build it: `/uks:make` followed by one sentence that says all of the above

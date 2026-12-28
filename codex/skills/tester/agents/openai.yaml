@@ -1,0 +1,6 @@
+interface:
+  display_name: "uks tester"
+  short_description: "Run this project and check that it really works. Fixes nothing."
+
+policy:
+  allow_implicit_invocation: false

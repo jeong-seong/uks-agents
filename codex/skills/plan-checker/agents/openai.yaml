@@ -1,0 +1,6 @@
+interface:
+  display_name: "uks plan-checker"
+  short_description: "Find gaps and contradictions in a plan file. Does not edit it."
+
+policy:
+  allow_implicit_invocation: false

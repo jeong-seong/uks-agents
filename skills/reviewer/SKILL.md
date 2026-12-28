@@ -1,17 +1,17 @@
 ---
 name: reviewer
-description: 지금 바뀐 코드를 리뷰한다. 알리기만 하고 고치지 않는다.
-argument-hint: "[볼 파일이나 계획 파일]"
+description: Review the code that has changed. Reports only, fixes nothing.
+argument-hint: "[files or plan file]"
 context: fork
 agent: uks:reviewer
 background: false
 disable-model-invocation: true
 ---
 
-지금 바뀐 코드를 리뷰한다.
+Review the code that has changed.
 
-볼 것이나 참고할 것: $ARGUMENTS
+What to look at or refer to: $ARGUMENTS
 
-- 위가 비어 있으면 아직 커밋하지 않은 변경 전체를 본다.
-- 파일 이름이 있으면 바뀌지 않았더라도 그 파일을 본다.
-- 계획 파일이 없으면 계획과 비교하는 부분은 건너뛴다.
+- If that is empty, look at every change that has not been committed.
+- If it names files, look at them even if they have not changed.
+- Without a plan file, skip the comparison with the plan.

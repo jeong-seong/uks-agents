@@ -1,0 +1,6 @@
+interface:
+  display_name: "uks guard"
+  short_description: "Look for keys, personal data and security problems in the changed code"
+
+policy:
+  allow_implicit_invocation: false
