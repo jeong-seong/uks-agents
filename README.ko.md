@@ -180,14 +180,14 @@ Claude Code에서는 명령을 몰라도 됩니다. 만들고 싶은 것을 그�
 
 ### 공식 플러그인과 같이 쓰기
 
-추천할 때 공식 모음부터 살펴보고, 이미 깔려 있는 것은 맞는 단계에서 씁니다. Claude Code에서는 Anthropic의 공식 플러그인 목록을, Codex에서는 OpenAI의 공식 스킬을 봅니다. 둘은 섞지 않습니다.
+추천할 때 공식 모음부터 살펴보고, 이미 깔려 있는 것은 맞는 단계에서 씁니다. Claude Code에서는 Anthropic의 공식 플러그인 목록을, Codex에서는 OpenAI의 공식 플러그인 목록을 봅니다. 둘은 섞지 않습니다.
 
 | 단계 | Claude Code | Codex |
 |---|---|---|
 | 시작하기 전에 프로젝트 준비하기 | `claude-code-setup` | |
-| 화면과 그림 | `frontend-design`, `playground` | `imagegen` |
-| 브라우저로 결과 보기 | `playwright` | `playwright`, `screenshot` |
-| 보안 | `security-guidance`, `claude-security` | `security-best-practices` |
+| 화면과 그림 | `frontend-design`, `playground` | `build-web-apps`, `imagegen` |
+| 브라우저로 결과 보기 | `playwright` | |
+| 보안 | `security-guidance`, `claude-security` | `codex-security` |
 | 커밋 | `commit-commands` | |
 
 없어도 uks는 잘 돌아갑니다. `feature-dev`나 `code-review`처럼 개발 과정이나 리뷰를 통째로 하는 플러그인은 uks와 하는 일이 겹칩니다. 일마다 둘 중 하나만 쓰세요.

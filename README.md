@@ -164,14 +164,14 @@ You decide what to use, and you do the installing. The builder then reads the sk
 
 ### Together with the official plugins
 
-uks looks at the official collection first and uses what you have installed from it. In Claude Code that is Anthropic's plugin list, in Codex it is OpenAI's skills. The two are kept apart.
+uks looks at the official collection first and uses what you have installed from it. In Claude Code that is Anthropic's plugin list, in Codex it is OpenAI's. The two are kept apart.
 
 | Step | In Claude Code | In Codex |
 |---|---|---|
 | Set up a project before you begin | `claude-code-setup` | |
-| Screens and pictures | `frontend-design`, `playground` | `imagegen` |
-| Looking at the result in a browser | `playwright` | `playwright`, `screenshot` |
-| Security | `security-guidance`, `claude-security` | `security-best-practices` |
+| Screens and pictures | `frontend-design`, `playground` | `build-web-apps`, `imagegen` |
+| Looking at the result in a browser | `playwright` | |
+| Security | `security-guidance`, `claude-security` | `codex-security` |
 | Commit | `commit-commands` | |
 
 None of them is required. Plugins that run a whole development process or a review of their own, such as `feature-dev` or `code-review`, do the same job as uks. Use one or the other for a task.

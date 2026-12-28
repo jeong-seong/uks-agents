@@ -1,6 +1,6 @@
 {
   "name": "uks",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Talks your idea through, builds it, reviews it, then runs it to see if it works. Nine subagents, and you make the decisions.",
   "author": {
     "name": "jeong-seong",

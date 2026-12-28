@@ -16,6 +16,13 @@ The files in `skills/` and `agents/` were written for Claude Code. Everything in
 | one `Write`, several `Edit` calls in one message | one `apply_patch` with all of it |
 | the frontmatter between the `---` lines | settings for Claude Code. Skip it, except for what "Calling agents" below says |
 
+## Talking with the user
+
+- **Ask in your last message, and then stop.** Do not use a question tool that lets you go on working, such as `request_user_input_async`. You would build on a guess while the user is still reading, and the question would be buried. Write the question as the last line of the message, with the choices above it, and end the turn.
+- **Before that message, wait for the agents you started for it,** so that what they found is in it.
+- **Only the last message stays open.** What you send while working folds away when the turn ends. So the last one holds everything the user needs, complete: all the ideas with your recommendation, the skills that fit, the summary, the question, the report. Write it once, there. While you work, send no more than one short line about what you are doing.
+- **Look for the line about skills before you send** the first message with ideas, first screens or a summary. The user should read there which installed skill you will use and what this thing gets out of it, and what `scout` found beyond that, with its address. Mentioning a skill while you work does not count.
+
 ## Calling agents
 
 By calling this skill the user has asked for these agents. You do not need to ask again.
@@ -35,10 +42,14 @@ By calling this skill the user has asked for these agents. You do not need to as
 Official means something else here. **Use OpenAI's own skills, not Claude's plugins.** This replaces every part of the files that speaks of the official plugin list, of Anthropic's plugins by name, or of `/plugin install`. Do not recommend or use those in Codex.
 
 - Already there: the skills that come with Codex, in `~/.codex/skills/.system/`. The user's own skills are in `~/.codex/skills/`, `~/.agents/skills/` and `.agents/skills/` of the project.
-- To install: the list at https://github.com/openai/skills/tree/main/skills/.curated. The user types `$skill-installer NAME`. Read a skill's `SKILL.md` there before you recommend it, and name it only if it would clearly help with this job.
-- Use one where it fits a step: `imagegen` for pictures, `playwright` or `screenshot` to look at a screen, `security-best-practices` when `guard` has to look at Python, JavaScript, TypeScript or Go. If it is not installed, do the step without it.
-- When `scout` is asked to recommend skills, put this in its message: "Look at the skills in the Codex folders and in `openai/skills` first, then on skills.sh and GitHub for skills that work in Codex. Leave out Claude plugins."
+- To install: OpenAI's plugins, https://github.com/openai/plugins. `codex plugin list -m openai-curated` shows them, and the user installs one with `codex plugin add NAME@openai-curated`. Look at what the skills inside do before you recommend one, and name it only if it would clearly help with this job. The older list `openai/skills` is no longer looked after. Do not recommend from it.
+- Use one where it fits a step: `imagegen` for pictures, `build-web-apps` for a screen when the user has no design skill of their own, `game-studio` for a game in the browser, `codex-security` when `guard` found something that needs a closer look. If it is not installed, do the step without it.
+- When `scout` is asked to recommend skills, put this in its message: "Look at the skills in the Codex folders and in `openai/plugins` first, then on skills.sh and GitHub for skills that work in Codex. Leave out Claude plugins."
 
 ## Looking at a screen
 
-Use `skills/make/scripts/tap.mjs`. It drives an installed Chrome or Edge, taps, types and takes pictures, and works here as it does in Claude Code. In PowerShell, save the steps as a UTF-8 file and pass it with `--script steps.js`. Inside the Codex sandbox the browser starts but opens no page. So ask for permission before the first use: run the command outside the sandbox and give the reason in one line in the user's language, such as "to press through your app in a separate test Chrome". The user's own Chrome is not touched. Ask once and say that the same is needed for the later checks. If the user says no or nobody can answer, do not look for a way around it and do not build a tool of your own. Write under "Not checked" that the screen was not seen, and go on. Without Node 22, use `tap.ps1` or `tap.sh` as `app-check.md` says. Without a browser, use a browser tool or Playwright if the project has it. `agent-browser`, if the user has it, works here too, for the same parts as in `app-check.md`. If nothing works, say under "Not checked" that the screen was not seen.
+Use `skills/make/scripts/tap.mjs`. It drives an installed Chrome or Edge, taps, types and takes pictures, and works here as it does in Claude Code. In PowerShell, save the steps as a UTF-8 file and pass it with `--script steps.js`. Inside the Codex sandbox the browser starts but opens no page. So ask for permission from the first use on: run the command outside the sandbox and give the reason in one line in the user's language, without the words skill or sandbox, such as "May I open a separate test browser to press through what I built?" The user's own browser is not touched.
+
+**Every run is one more question for the user, so make few.** Put everything you want to press, check and take pictures of into one steps file. Two runs are normal: one after building, one by `tester`. After fixes, one more that covers all of them together. Tell `tester` the same: one run, one file. Do not suggest a rule that allows it for good. The steps are code, and the user should see each run.
+
+If the user says no or nobody can answer, do not look for a way around it and do not build a tool of your own. Write under "Not checked" that the screen was not seen, and go on. Without Node 22, use `tap.ps1` or `tap.sh` as `app-check.md` says. Without a browser, use a browser tool or Playwright if the project has it. `agent-browser`, if the user has it, works here too, for the same parts as in `app-check.md`. If nothing works, say under "Not checked" that the screen was not seen.
