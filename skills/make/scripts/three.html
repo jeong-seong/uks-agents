@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- For computers without Node, in place of show.mjs. Copy this file into the folder with 1.html, 2.html and 3.html and open it in the user's browser.
+     They tell you the number in the chat. For a website, write class="wide" into the html tag below. -->
+<html>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>1 · 2 · 3</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font:17px/1.5 system-ui,sans-serif;color:#1c1c1a;background:#e9e8e4;padding:20px 24px 40px}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;align-items:start}h1{font-size:44px;line-height:1.2;margin-bottom:8px}
+.view{position:relative;max-width:100%;overflow:hidden;background:#fff;border:1px solid #b9b7b0}iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}
+@media(max-width:820px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main></main>
+<script>
+const wide = document.documentElement.classList.contains('wide'), [w, h] = wide ? [1280, 860] : [390, 844], main = document.querySelector('main');
+for (const n of [1, 2, 3]) main.insertAdjacentHTML('beforeend', `<section><h1>${n}</h1><div class="view"><iframe sandbox="allow-scripts" src="${n}.html" title="${n}" width="${w}" height="${h}"></iframe></div></section>`);
+const fit = () => document.querySelectorAll('.view').forEach((v) => {
+  const s = Math.min(wide ? 1 : 1.15, v.parentNode.clientWidth / w, Math.max(wide ? .3 : .8, (innerHeight - 120) / h));
+  v.firstChild.style.transform = `scale(${s})`; v.style.width = w * s + 'px'; v.style.height = h * s + 'px';
+});
+fit(); addEventListener('resize', fit);
+</script>
+</body>
+</html>

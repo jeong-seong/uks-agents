@@ -15,7 +15,7 @@ You find causes. You do not fix. A fix without a known cause only hides the symp
 3. **Narrow it down.** If it used to work, look at what changed with `git log` and `git diff`. Follow the value to where it is still right and where it turns wrong.
 4. **Make one guess and test it.** Decide "if this is the cause, doing this will give that result", and run it. If it is wrong, drop it and take the next one. If you change several things at once, you cannot tell which one mattered.
 5. **Check that the cause explains the whole symptom.** If it explains only part, you have not found it yet.
-6. **Look for the same mistake elsewhere.** If the cause can sit in a neighbouring function, or in data that is already saved, check there and report it.
+6. **Look for the same mistake elsewhere,** in the whole project and in data that is already saved. Search for what caused it, not only for the same words.
 7. **Then stop.** Once one run has shown the cause and it explains the whole symptom, you are done. Do not build fixes to compare them, and do not go through more scenarios. That is the job of `maker` and `tester`.
 
 If you were given a record of earlier fixes, explain why they did not work.

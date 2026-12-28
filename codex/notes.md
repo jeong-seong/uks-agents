@@ -10,6 +10,10 @@ The files in `skills/` and `agents/` were written for Claude Code. Everything in
 | `${CLAUDE_SKILL_DIR}` | the folder of the `SKILL.md` you are reading inside `skills/`, not the short one inside `codex/skills/` |
 | the `Agent` tool with `subagent_type: uks:<name>` | `spawn_agent`, as described below |
 | the `Skill` tool | read the `SKILL.md` of that skill and follow it |
+| `SendMessage` to an agent that is done | `followup_task` for the same agent |
+| `model: "sonnet"` | a smaller, faster model from the list `spawn_agent` offers, effort `medium` |
+| run a script in the background, and be told when it ends | start it, leave it running, and look at its output again with a long wait, up to 5 minutes at a time. If the user answers in the chat first, end it |
+| one `Write`, several `Edit` calls in one message | one `apply_patch` with all of it |
 | the frontmatter between the `---` lines | settings for Claude Code. Skip it, except for what "Calling agents" below says |
 
 ## Calling agents
@@ -18,8 +22,8 @@ By calling this skill the user has asked for these agents. You do not need to as
 
 - Use `spawn_agent` with `fork_turns: "none"`, so that the agent starts fresh and does not carry this whole conversation.
 - The agent knows nothing about its role. Start the message with this, with the full path filled in: "Read `<full path>/agents/<name>.md` completely and work the way it says. Skip the part between the `---` lines." Then give the task, exactly as `skills/make/SKILL.md` describes: the plan file, the piece, the files, how to run it, the language to answer in, and today's date if it searches the web.
-- Every agent except `maker` only looks. Add to its message: "Do not create, edit or delete any file in the project."
-- Model: `scout`, `plan-checker`, `tester` and `guard` do well on a smaller, faster model. Take a current one from the list `spawn_agent` offers and set the reasoning effort to `medium`. Leave the model out for `idea`, `maker`, `reviewer` and `debugger`, so that they run on the user's model. If no list is offered, leave it out for all of them.
+- Every agent except `maker` and `writer` only looks. Add to its message: "Do not create, edit or delete any file in the project." `writer` writes only the one file it was given, and nothing at all when its job is to read.
+- Model: `scout`, `plan-checker`, `tester` and `guard` do well on a smaller, faster model. Take a current one from the list `spawn_agent` offers and set the reasoning effort to `medium`. Leave the model out for `idea`, `maker`, `reviewer`, `debugger` and `writer`, so that they run on the user's model. If no list is offered, leave it out for all of them.
 - When agents should work at the same time, spawn them one after the other without waiting in between, and only then use `wait_agent`. Give it a long timeout, such as 5 minutes, because it returns as soon as there is an answer. Short waits in a loop only cost tokens.
 - To let an agent continue, or to have the same one look at a fix, use `followup_task`. Do not spawn a new one for that.
 - An agent cannot spawn agents of its own. If it returns a question, answer it yourself or ask the user.
@@ -33,8 +37,8 @@ Official means something else here. **Use OpenAI's own skills, not Claude's plug
 - Already there: the skills that come with Codex, in `~/.codex/skills/.system/`. The user's own skills are in `~/.codex/skills/`, `~/.agents/skills/` and `.agents/skills/` of the project.
 - To install: the list at https://github.com/openai/skills/tree/main/skills/.curated. The user types `$skill-installer NAME`. Read a skill's `SKILL.md` there before you recommend it, and name it only if it would clearly help with this job.
 - Use one where it fits a step: `imagegen` for pictures, `playwright` or `screenshot` to look at a screen, `security-best-practices` when `guard` has to look at Python, JavaScript, TypeScript or Go. If it is not installed, do the step without it.
-- When `scout` is asked to recommend skills, put this in its message: "Look at the skills in the Codex folders and in `openai/skills` first, then on GitHub for skills that work in Codex. Leave out Claude plugins."
+- When `scout` is asked to recommend skills, put this in its message: "Look at the skills in the Codex folders and in `openai/skills` first, then on skills.sh and GitHub for skills that work in Codex. Leave out Claude plugins."
 
 ## Looking at a screen
 
-Take screenshots with whatever is there: a browser tool, an installed Chrome or Edge with `--headless --screenshot`, or Playwright if the project has it. If nothing works, say under "Not checked" that the screen was not seen.
+Use `skills/make/scripts/tap.mjs`. It drives an installed Chrome or Edge, taps, types and takes pictures, and works here as it does in Claude Code. In PowerShell, save the steps as a UTF-8 file and pass it with `--script steps.js`. If the sandbox does not let a browser start, ask the user for permission once. Without Node 22, use `tap.ps1` or `tap.sh` as `app-check.md` says. Without a browser, use a browser tool or Playwright if the project has it. `agent-browser`, if the user has it, works here too, for the same parts as in `app-check.md`. If nothing works, say under "Not checked" that the screen was not seen.

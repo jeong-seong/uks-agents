@@ -1,0 +1,6 @@
+interface:
+  display_name: "uks writer"
+  short_description: "Write a text that works on its reader"
+
+policy:
+  allow_implicit_invocation: false

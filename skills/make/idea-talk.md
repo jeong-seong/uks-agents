@@ -4,15 +4,17 @@ People rarely know what they want until they see something to react to. So this 
 
 ## Before the first round
 
-You need raw material: what is current, and ideas in different directions. If you already have it from `uks:scout` and `uks:idea` in this conversation, use it. If not, call `uks:idea` once with the task and what you know. It looks up what is current by itself. Do not paste its answer. Pick from it and tell it in your own words.
+You need raw material: what is current, and ideas in different directions. If you already have it from `uks:scout` and `uks:idea` in this conversation, use it. If not, call `uks:idea` once with the task and what you know. It looks up what is current and what people say about today's products by itself. Do not paste its answer. Pick from it and tell it in your own words.
 
 ## One round
 
 Keep it short enough to read on a phone, about 25 lines, and write it the way a colleague talks.
 
-1. **Start with something real.** One or two things that are around these days, meaning a product, a service or a habit people have picked up, not only a statistic: "there is a thing lately where ...". Say who does it, since when and where you saw it (link), and in one line what it would look like here. From the second round on, do this only if you have something new that fits.
+1. **Start with something real.** One or two things that are around these days, meaning a product, a service or a habit people have picked up, not only a statistic: "there is a thing lately where ...". Say who does it, since when and where you saw it (link), and in one line what it would look like here. What the users of today's products complain about is just as good a start: "in the newest reviews of X, several people say they stopped because ...". From the second round on, do this only if you have something new that fits.
 2. **Put 3 to 5 alternatives next to each other.** Number them 1, 2, 3 in every round, so that "number 2" is a clear answer. For each: a name, what the user would see or do, what is good about it, and where it usually fails. Say which one you would pick and why. They must differ in direction, not in colour. In the first round, one of them is far smaller than what was asked for.
 3. **Ask one question**, not two joined together, that is easy to answer in a few words and whose answer changes the next round. "Which one is closest, and what bothers you about it?" beats "What do you think?". Add that they can mix them, drop them all, or say "go with that" at any time.
+
+**What really happened tells you more than any opinion.** If they have not said what made them want this, let the question of the first round also invite it, in the same sentence: "Which number is closest, and what happened the last time this went wrong?" A story such as "someone bought a second drill because nobody knew where the first one was" shows what the thing has to prevent. Come back to it when you compare the alternatives and in the plan.
 
 Then stop and wait for the answer.
 
@@ -24,6 +26,19 @@ Then stop and wait for the answer.
 - If the talk moves to something nobody has looked up, do one or two searches before answering. If they reject the whole direction, call `uks:idea` again with what they rejected and why.
 - If they ask you something, answer that first.
 - Explain difficult words. If you do not know, say so.
+
+## A good question
+
+People cannot list what they need. They can tell you what happened, and while they tell it, more comes back to them. So the question does the work, not the number of questions.
+
+- **Ask about one real time, never about features.** Not "Do you need reminders?" but "The last time you missed one, where were you and what were you doing?" What people did is true. What they think they would do often is not.
+- **Take up a word from their last answer.** They said "I gave up after a week": on which day, and what was the thing that made them close it? The detail that explains it is one question deeper than the first answer.
+- **Help them remember.** Name three or four things that usually go wrong in exactly this field, numbered, from the research and from complaints about today's products, and ask which of them happened to them. For someone who keeps house plants: "1. watered twice because two people did it, 2. moved to another window and forgotten, 3. died during a holiday, or something else?" Several numbers are a fine answer.
+- **Go where you know least.** Before each question, run through these in your head and take the one you could not answer for this person: how much there is at once on the busiest day, what comes back every week, what comes only every few months and catches them out, what has to wait until something else is done, what gets left half done, how they themselves tell the things apart and what they call them, what they tried before and why they stopped, where they are and which hand is free, who else sees it or is touched by it.
+- **Walk through their day once.** If two questions have brought only single facts, ask for the whole stretch in one: "Take yesterday, from the first time to the last: what did you do, and what came in between?" One such answer often holds three things nobody would have asked about. Every one of them goes into what you will build, or you say why not.
+- **Put your guesses on the table once,** as the last question before you show anything. Nobody lists what they forgot to mention, but everybody recognises it. Write six to eight short numbered sentences about how life around such a thing often goes, and ask which ones are true for them: "Several numbers are fine, and so is none." For the house plants: "1. somebody else waters while I am away, 2. a few of them belong to my mother, 3. I buy the soil in two shops, 4. the labels are too small for me to read ..." Each guess comes from a different corner: another person who does part of it, somebody it belongs to or who gets the money, the same thing kept in two places, several things handled as one, a day of the week that is different, something that only comes every few months, what they use today and why it annoys them, eyes, hands and noise while they use it. Take only guesses that would change what you build, and none they have already answered. What they tick goes into the thing. What they did not tick stays out.
+- **Say what the answer changed,** in half a sentence, before the next question: "Then the second person sees at once that it is done." That way it is a talk and not a form, and they can correct you.
+- Not worth asking: what a good default settles, what is easy to change later, what they have said already, and two things in one question.
 
 ## When to stop
 

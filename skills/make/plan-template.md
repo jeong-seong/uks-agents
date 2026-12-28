@@ -19,12 +19,25 @@ What it is, who it is for and why, in 2 or 3 lines.
 Approved: YYYY-MM-DD
 
 - Chosen approach and why:
+- Safety: who can see what, what is kept and for how long, what is left out on purpose. "Stays on this device" if that is all
 - Approaches not chosen and why:
 - Skills to use: installed ones that fit and the user did not turn down. Name and full path of the `SKILL.md`. "None" if there are none
 - Design direction: only if there is a screen or text for people. One thing that could only belong to this product, how the product itself is shown, what each part looks like
 - Left to `maker`: such as drawing details, spacing and sizes
 - Decided without asking (shown to the user after building):
 - Not doing this time:
+
+## Rules
+
+- What it knows from the start, as a full table with a value for each:
+- What it remembers and offers again:
+- What it says in every state (none, one, many, due now, later, overdue, postponed, corrected, waiting, wait over), with a worked example:
+- What it refuses, and the words for it:
+- Limits (how many, how long), and why nobody here will reach them:
+
+## One normal week
+
+A dozen real things of this user, the busiest day with the taps counted, and the screen on the third and the tenth day.
 
 ## Expert checks
 

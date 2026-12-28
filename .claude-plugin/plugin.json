@@ -1,7 +1,7 @@
 {
   "name": "uks",
-  "version": "0.2.0",
-  "description": "Talks your idea through, builds it, reviews it, then runs it to see if it works. Eight subagents, and you make the decisions.",
+  "version": "0.3.0",
+  "description": "Talks your idea through, builds it, reviews it, then runs it to see if it works. Nine subagents, and you make the decisions.",
   "author": {
     "name": "jeong-seong",
     "url": "https://github.com/jeong-seong"
