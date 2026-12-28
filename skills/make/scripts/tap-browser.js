@@ -208,6 +208,7 @@ async function open() {
     if (method === 'Browser.downloadProgress' && d.state !== 'inProgress') { if (numbers.has(d.guid)) mine.get(numbers.get(d.guid))(); else saved.set(d.guid, 'completed'); }
   };
   control('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: C.folder, eventsEnabled: true });
+  hand('uks-alive.txt', new Blob(['yes'])); // tells the starter that pages run here
   tab = await (await fetch(`http://${base}/json/new?about:blank`, { method: 'PUT' })).json();
   await attach();
 }

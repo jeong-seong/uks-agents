@@ -262,7 +262,9 @@ Then start a new session in your project folder and write `$` instead of `/`.
 $uks:make add due dates to the todo list
 ```
 
-All nine commands are there, with the same instructions and the same nine roles. Codex runs the agents on your ChatGPT usage and picks the models from its own list. The Codex version is new. So far it has been tried on small tasks: a bug fix, a code review, a skill recommendation and several texts. What is new in 0.3.0 for building whole apps has only been measured in Claude Code.
+All nine commands are there, with the same instructions and the same nine roles. Codex runs the agents on your ChatGPT usage and picks the models from its own list. The Codex version is new. So far it has been tried on small tasks (a bug fix, a code review, a skill recommendation and several texts) and on one whole app. How good the results are has only been measured in Claude Code.
+
+To look at the screen of what it built, uks opens a separate Chrome or Edge for testing. Codex's sandbox does not let pages open in it, so Codex asks for your permission to run that step outside the sandbox. If you say no, the rest goes on and the result says that the screen was not checked.
 
 ## Tokens
 

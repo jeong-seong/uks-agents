@@ -247,6 +247,12 @@ async function open() {
   await attach();
 }
 
+function stuck() {
+  console.error('The browser started, but no page opens in it. This is what happens inside a sandbox such as the one Codex uses. Ask the user whether this one command may run outside the sandbox, then run it again. Without a yes, write that the screen was not checked.');
+  close();
+  process.exit(2);
+}
+
 async function attach() {
   const ws = new WebSocket(tab.webSocketDebuggerUrl);
   await new Promise((ok, no) => { ws.onopen = ok; ws.onerror = () => no(new Error('No connection to the browser.')); });
@@ -264,7 +270,8 @@ async function attach() {
     if (m.method === 'Runtime.exceptionThrown') p.errors.push((m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text).slice(0, 300));
     if (m.method === 'Log.entryAdded' && m.params.entry.level === 'error') p.errors.push((m.params.entry.text + ' ' + (m.params.entry.url || '')).slice(0, 300));
   };
-  for (const domain of ['Page', 'Runtime', 'Log']) await send(domain + '.enable');
+  if (!await Promise.race([send('Page.enable').then(() => true), atMost(20000)])) stuck();
+  for (const domain of ['Runtime', 'Log']) await send(domain + '.enable');
   await send('Browser.setDownloadBehavior', { behavior: 'allow', downloadPath: downloads });
   await screen();
   if (zone) await send('Emulation.setTimezoneOverride', { timezoneId: zone });

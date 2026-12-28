@@ -34,6 +34,7 @@ pid=$!; i=0
 until grep -q '^@code ' "$dir/out/uks-result.txt" 2>/dev/null; do
   i=$((i+1)); [ $i -lt 1100 ] || stop 'The browser gave no answer within 110 seconds.'
   kill -0 $pid 2>/dev/null || { sleep 1; grep -q '^@code ' "$dir/out/uks-result.txt" 2>/dev/null || stop 'The browser ended without an answer.'; }
+  [ $i -ne 300 ] || [ -f "$dir/out/uks-alive.txt" ] || stop 'The browser started, but no page opens in it. This is what happens inside a sandbox such as the one Codex uses. Ask the user whether this one command may run outside the sandbox, then run it again. Without a yes, write that the screen was not checked.'
   sleep 0.1
 done
 code=2

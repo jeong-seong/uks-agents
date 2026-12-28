@@ -27,15 +27,15 @@ try {
   $flags = '--headless=new', '--mute-audio', "--remote-debugging-port=$port", '--remote-allow-origins=*', '--disable-web-security', '--allow-file-access-from-files', '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', "`"--user-data-dir=$dir\profile`"", "`"$dir\tap.html`""
   $chrome = Start-Process -FilePath $browser -ArgumentList $flags -PassThru -RedirectStandardError "$dir\log.txt"
   # The answer is there before the browser has closed itself, which can take many seconds.
-  $end = (Get-Date).AddSeconds(110); $answer = ''
-  while ((Get-Date) -lt $end) { Start-Sleep -Milliseconds 80; if (Test-Path "$out\uks-result.txt") { try { $answer = [IO.File]::ReadAllText("$out\uks-result.txt", $utf8) } catch {} }; if ($answer -match '@code \d') { break }; if ($chrome.HasExited) { break } }
+  $end = (Get-Date).AddSeconds(110); $first = (Get-Date).AddSeconds(30); $answer = ''; $stuck = $false
+  while ((Get-Date) -lt $end) { Start-Sleep -Milliseconds 80; if (Test-Path "$out\uks-result.txt") { try { $answer = [IO.File]::ReadAllText("$out\uks-result.txt", $utf8) } catch {} }; if ($answer -match '@code \d') { break }; if ($chrome.HasExited) { $stuck = -not (Test-Path "$out\uks-alive.txt"); break }; if ((Get-Date) -gt $first -and -not (Test-Path "$out\uks-alive.txt")) { $stuck = $true; break } }
   if ($answer) {
     foreach ($line in $answer.TrimEnd("`n") -split "`n") {
       if ($line -match '^@code (\d)$') { $code = [int]$Matches[1] }
       elseif ($line -match '^@move (uks-picture-\d+\.png) (.+)$') { $from = "$out\$($Matches[1])"; $to = $(if ($Matches[2] -eq 'tap-stopped.png') { Join-Path ([IO.Path]::GetTempPath()) 'tap-stopped.png' } else { Full $Matches[2] }); [void](New-Item -ItemType Directory -Force (Split-Path $to)); Move-Item -Force -LiteralPath $from $to; "picture: $to" }
       else { $line }
     }
-  } else { 'The browser gave no answer within 110 seconds.' }
+  } elseif ($stuck) { 'The browser started, but no page opens in it. This is what happens inside a sandbox such as the one Codex uses. Ask the user whether this one command may run outside the sandbox, then run it again. Without a yes, write that the screen was not checked.' } else { 'The browser gave no answer within 110 seconds.' }
 } finally {
   # Ends the browser and deletes its folder without keeping anyone waiting.
   $clean = "if ('$($chrome.Id)') { taskkill /PID '$($chrome.Id)' /T /F }; for (`$i = 0; `$i -lt 60 -and (Test-Path -LiteralPath '$($dir.Replace("'", "''"))'); `$i++) { Remove-Item -Recurse -Force -LiteralPath '$($dir.Replace("'", "''"))' -ErrorAction SilentlyContinue; Start-Sleep 1 }"
