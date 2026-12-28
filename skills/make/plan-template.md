@@ -33,6 +33,7 @@ Approved: YYYY-MM-DD
 - What it remembers and offers again:
 - What it says in every state (none, one, many, due now, later, overdue, postponed, corrected, waiting, wait over), with a worked example:
 - What it refuses, and the words for it:
+- The day something is added or changed (its time is already over, it is already marked):
 - Limits (how many, how long), and why nobody here will reach them:
 
 ## One normal week

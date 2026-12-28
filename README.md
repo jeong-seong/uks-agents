@@ -138,7 +138,7 @@ If it is still open what to build, uks talks it through with you, round by round
 2. It puts three to five alternatives next to each other, with what is good about each and where it usually fails.
 3. It asks one question. Your answer shapes the next round, which is narrower than the last.
 
-This goes on until you say "that one". You can mix ideas, drop them all or say "you decide" at any time. `/uks:idea` does only this part and builds nothing.
+This goes on until you say "that one". You can mix ideas, drop them all or say "you decide" at any time. `/uks:idea` starts with this part. Below the first ideas it names the skills that fit. When you have picked, it goes straight on with the steps of `/uks:make`, without another command and without asking again what is already settled. Before it builds anything, it shows you what it will be and waits for your yes. If you only want ideas, say so and it stops there.
 
 uks looks at the idea as two or three people from that field would and argues it through with you. For a phone game, that is a game designer and a mobile developer.
 

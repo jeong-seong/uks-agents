@@ -84,13 +84,14 @@ let child, base, tab, send, loaded, clockId, failed = 0;
 // Runs in the page: finds one visible element by selector, text, label or placeholder.
 const FIND = `(what, n) => {
   const seen = (e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden'; };
-  const name = (e) => [(e.innerText || '').trim(), e.getAttribute('aria-label'), e.placeholder, e.title, e.type === 'submit' || e.type === 'button' ? e.value : '', ...[...(e.labels || [])].map((l) => l.innerText.trim())].filter(Boolean);
+  const flat = (t) => (t || '').replace(/\\s+/g, ' ').trim(), said = flat(what); // a name may run over two lines
+  const name = (e) => [flat(e.innerText), e.getAttribute('aria-label'), e.placeholder, e.title, e.type === 'submit' || e.type === 'button' ? e.value : '', ...[...(e.labels || [])].map((l) => flat(l.innerText))].filter(Boolean);
   const press = 'button,a,summary,input,select,textarea,label,[role],[onclick],[tabindex],[contenteditable]';
   let found = [];
   try { found = [...document.querySelectorAll(what)].filter(seen); } catch {}
-  if (!found.length) found = [...document.querySelectorAll(press)].filter((e) => seen(e) && name(e).includes(what));
-  if (!found.length) found = [...document.querySelectorAll(press)].filter((e) => seen(e) && name(e).some((t) => t.includes(what)));
-  if (!found.length) found = [...document.querySelectorAll('body *')].filter((e) => seen(e) && (e.innerText || '').trim() === what).reverse();
+  if (!found.length) found = [...document.querySelectorAll(press)].filter((e) => seen(e) && name(e).includes(said));
+  if (!found.length) found = [...document.querySelectorAll(press)].filter((e) => seen(e) && name(e).some((t) => t.includes(said)));
+  if (!found.length) found = [...document.querySelectorAll('body *')].filter((e) => seen(e) && flat(e.innerText) === said).reverse();
   return found[n || 0];
 }`;
 
