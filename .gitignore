@@ -1,0 +1,6 @@
+# 시험 결과와 비밀 파일은 올리지 않는다
+evals/results/
+*-workspace/
+.env
+.env.*
+.DS_Store

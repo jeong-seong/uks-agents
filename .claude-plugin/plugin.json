@@ -1,0 +1,13 @@
+{
+  "name": "uks",
+  "version": "0.1.0",
+  "description": "기획부터 실행 확인까지, 역할이 나뉜 서브 에이전트 8개로 개발하는 플러그인. Plan, build, review and run-check with eight focused subagents.",
+  "author": {
+    "name": "jeong-seong",
+    "url": "https://github.com/jeong-seong"
+  },
+  "homepage": "https://github.com/jeong-seong/uks-agents",
+  "repository": "https://github.com/jeong-seong/uks-agents",
+  "license": "MIT",
+  "keywords": ["subagents", "workflow", "planning", "code-review", "testing", "korean"]
+}
