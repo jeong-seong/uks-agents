@@ -26,12 +26,6 @@ Then it decides the small things on its own, builds, and **shows you the result 
 
 After that, different agents check the work. They read the code themselves and ignore any claim that it is fine. They run it even when the tests pass, and they look for screens and copy that could belong to any product. Whatever they could not check, they say so.
 
-<p align="center">
-  <img src="assets/example-site.webp" width="860" alt="First screen of a pottery studio website made with uks, on a computer on the left and on a phone on the right">
-</p>
-
-This website came from a page of notes about the studio, a one-line request and two short answers. The studio is made up for the test, its page is in Korean, and the bowl is a picture uks drew, not a photo. How it scored is under [Test results](#test-results).
-
 ## Quick start
 
 **1. Install it.** Run these two lines in Claude Code, one after the other. If you use Codex, see [In Codex](#in-codex).
