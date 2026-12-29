@@ -13,6 +13,7 @@
 //
 // Without steps it lists what can be pressed. It also takes http://localhost:3000.
 // Options: --size 390x844   --now 2026-03-01T08:00:00+09:00 (pretend it is this time)   --zone Asia/Seoul
+//   --no-sandbox  only after the user has said yes, and only where the browser refuses to start without it (root user)
 //
 // Find things by the text people see, a label, a placeholder or a CSS selector. The last number picks one of several.
 //   p.controls()            what can be pressed or filled in, one per line. Start with this.
@@ -45,6 +46,7 @@ const size = (option('size') || '390x844').split('x').map(Number);
 let now = option('now');
 const zone = option('zone');
 const script = option('script');
+const bare = args.includes('--no-sandbox') && args.splice(args.indexOf('--no-sandbox'), 1).length > 0;
 const [target, input] = args;
 if (!target) stop('Which page? For example: node tap.mjs index.html --script steps.js');
 if (now && Number.isNaN(Date.parse(now))) stop('--now is not a date: ' + now);
@@ -72,6 +74,7 @@ const browserPath = [
     .flatMap((d) => ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser', 'microsoft-edge'].map((n) => path.join(d, n))),
 ].find((f) => f && fs.existsSync(f));
 if (!browserPath) stop('No Chrome or Edge found. Set CHROME_PATH to its program file.');
+if (process.getuid?.() === 0 && !bare) stop('The browser refuses to start for the root user unless its own sandbox is switched off. Ask the user whether this one command may do that, then add --no-sandbox. Without a yes, write that the screen was not checked.');
 
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'tap-'));
 const downloads = path.join(profile, 'files-saved-by-the-page');
@@ -236,7 +239,7 @@ async function go(load) {
 
 async function open() {
   child = spawn(browserPath, ['--headless=new', '--mute-audio', '--remote-debugging-port=0', '--no-first-run', '--no-default-browser-check', '--disable-extensions',
-    '--user-data-dir=' + profile, ...(process.getuid?.() === 0 ? ['--no-sandbox'] : []), 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+    '--user-data-dir=' + profile, ...(bare ? ['--no-sandbox'] : []), 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
   base = await new Promise((ok, no) => {
     let log = '';
     child.stderr.on('data', (d) => { log += d; const m = log.match(/ws:\/\/([^/]+)\//); if (m) ok(m[1]); });

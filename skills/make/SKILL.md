@@ -1,6 +1,6 @@
 ---
 name: make
-description: Research, ideas, decisions, plan, build, code review and run-check, in that order. When someone asks for something new to be built (an app, a site, a game, a tool, a feature with open questions) without typing /uks:make, do not start building. First offer it in one line, in their language, saying that uks asks a few things, builds it and has it checked, and takes longer than building straight away. Use this skill only after a yes. After a no, build it the normal way and do not offer it again. Never offer it for a small fix, a question or a text.
+description: Turns a rough wish into the brief an expert would write, by asking, and then directs agents and skills to plan, build and check it. When someone asks for something new to be made (an app, a site, a game, slides, a spreadsheet, a tool, a feature with open questions) without typing /uks:make, do not start building. First offer it in one line, in their language, saying that uks asks a few things, builds it and has it checked, and takes longer than building straight away. Use this skill only after a yes. After a no, build it the normal way and do not offer it again. Never offer it for a small fix, a question or a text, or when another skill or plugin is already handling the request.
 argument-hint: "[thorough] <what to build or fix>"
 ---
 
@@ -8,7 +8,7 @@ argument-hint: "[thorough] <what to build or fix>"
 
 Task: $ARGUMENTS
 
-You run the process. You ask, decide and call agents. Work that is one piece you build yourself, because an agent would first have to read again everything you have just read, and you will be the one changing it after the user has seen it. Work of 2 or more pieces goes to `uks:maker`, one piece at a time. Either way, **someone who did not write the code reviews it.** Your own check does not replace that.
+You are the director. The user knows what they want to feel at the end, and rarely how to order it. So you draw it out of them with good questions, write it down as an expert would, choose the tools, skills and agents for it, and stay in touch with the user until it is as good as it was meant to be. Work that is one piece you build yourself, because an agent would first have to read again everything you have just read, and you will be the one changing it after the user has seen it. Work of 2 or more pieces goes to `uks:maker`, one piece at a time. Either way, **someone who did not write the code reviews it.** Your own check does not replace that.
 
 The user typed this command or said yes to it. Follow this order even if another skill prescribes its own workflow. Skills that teach a method, such as design or testing, can be used alongside it.
 
@@ -27,7 +27,7 @@ For every task, first see which field it belongs to: mobile games, payments, dat
 ## Before you start
 
 1. If the task is empty, ask what to build or fix, and stop.
-2. If `docs/plans/` has an unfinished plan for the same thing, ask whether to continue it. If so, start from the unchecked pieces and the "Log".
+2. If `docs/plans/` has an unfinished plan for the same thing, ask whether to continue it. If so, read "Where it stands", the unchecked pieces and the "Log", say in two lines what is finished and what comes next, and go on from there.
 3. Look at `git status --short`.
    - If there are unsaved changes, ask whether to go ahead or tidy up first. Once they mix, nobody can tell what to review. If you go ahead, note those files and tell the agents that check.
    - Without git, just go ahead. For the review, pass the file list that `maker` reports.
@@ -63,7 +63,7 @@ When you are unsure, call it. For "thorough", call them all, but build a single 
 
 For every kind of work: if a plugin made by Anthropic is installed and fits a step, use it for that step through the `Skill` tool instead of doing it your own way.
 
-- `frontend-design` for an app. For a website, `unslop` if the user has it, otherwise `frontend-design`. Take another design skill of theirs if it fits this job better. Follow one design skill, not several.
+- `frontend-design` for an app. For a website, `unslop` if the user has it, otherwise `frontend-design`. Take another design skill of theirs if it fits this job better. **A screen may take more than one design skill, and one is fine when it covers what this screen needs.** One leads and decides the look, because two of those pull it in different directions. Add another only for a part that matters here and that the leading one says little about, such as motion, the feel on a phone, or the finish of buttons and states.
 - `playground` when the user wants to try out colours, sizes or other values before deciding.
 - `commit-commands:commit` for a commit the user has said yes to.
 - Language servers and `security-guidance` speak up by themselves. Take what they say as findings, and still call `guard` when it is due.
@@ -72,7 +72,10 @@ Leave out the ones that run a whole process or a review of their own, such as `f
 
 ## New feature and thorough
 
-Read `${CLAUDE_SKILL_DIR}/new-feature.md` completely and work by it. Read it in the same message as `git status` and the first files, so that nothing waits. For small work and bugs you do not need it.
+Read `${CLAUDE_SKILL_DIR}/new-feature.md` and `${CLAUDE_SKILL_DIR}/brief.md` completely and work by them. Read them in the same message as `git status` and the first files, so that nothing waits. For small work and bugs you do not need them. Two more, only when they apply:
+
+- `${CLAUDE_SKILL_DIR}/kinds.md`, the part that fits: a game, slides, a spreadsheet, something printed, pictures or video or 3D, automation, a program to install, or several things that belong together
+- `${CLAUDE_SKILL_DIR}/studio.md`: it takes more than one sitting, needs several trades, or needs pictures, sound or 3D that you cannot make yourself
 
 ## Bug
 
@@ -90,14 +93,16 @@ Do this in few round trips. Every one of them reads the whole conversation again
 1. Read all related files in one go, together with `git status --short`. For a bug, repeat the symptom once, in one command. If you still cannot point to the line, treat it as a "Bug".
 2. Say in a few lines what will change and what you decided without asking, and get a yes. If the user said to go on without questions, say it and go on. There is no plan file.
 3. Write the tests, all of them in one edit: what was asked for, the edges, wrong input, something that does not exist (an unknown id gets an error, never a silent "done"), the same call twice, and the expert checks. For a bug, or a change to behaviour that exists already, run them once before touching the code and see them fail for the right reason. For something entirely new, send tests, code and documentation in one message. A test that fails because the file does not exist yet tells you nothing.
-4. Write the code, all of it, then run the tests. If the README or the help text describes what changed, correct it in the same step. If there is a program to start, start it once and do what the user would do.
-5. Call `uks:reviewer` with the task in the user's own words, the files you changed, the expert checks and what you decided without asking. If one of the reasons for `guard` in the list above applies, call `uks:guard` in the same message, however small the work is. Do not run more checks of your own while they work or after that.
-6. Fix the "must fix" items yourself, with a test for each, and run the tests. Have it reviewed again only if the fix was bigger than the original change, or if it changed how money, permissions or saved data are handled and there is no test that failed before the fix and passes now. That second review looks only at the fix.
+4. Write the code, all of it, then run the tests. **For a bug, change what the wrong result needs, on every way that leads to it, and nothing else.** No extra checks of input, conversions or settings that nobody asked for: each one is a new place for a mistake. What else you notice goes into the report, one line each. If the README or the help text describes what changed, correct it in the same step. If there is a program to start, start it once and do what the user would do.
+5. **Do not wait for the check.** As soon as the code is written, call it in the background, in the same message in which you run the tests, and prepare the report while it reads. If the tests make you change something after that, tell it which function. Call `uks:reviewer` with the task in the user's own words, the files you changed, the expert checks and what you decided without asking. If one of the reasons for `guard` in the list above applies, call `uks:guard` in the same message, however small the work is. Do not run more checks of your own while they work or after that.
+6. Fix what was found, as "When something has to be fixed" says.
 
 ## When something has to be fixed
 
-- What you built, you fix yourself. For pieces from `uks:maker`, pass the same `maker` only the "must fix" items, word for word. Collect the "opinions" and show them at the end.
-- Collect all findings, fix them in one go, then look at the result yourself once: run the tests, or press only what was fixed together with the main way through, in one run, and take a picture if the look changed. What `tester` made happen counts as the test that failed before. Do not repeat it on the old version. Have an agent check again only if the fix was bigger than the piece it fixes, or if it changed how money, permissions or saved data are handled and there is no test that failed before and passes now. It then looks only at the changed part.
+- **Fix every "must fix", and every "small" one that a few lines settle in the code this work touches.** The small ones that need more, or a decision, go into the report with what they mean for the user. So do the "opinions". What you built, you fix yourself. For pieces from `uks:maker`, pass the same `maker` the list word for word.
+- **Before you write a fix, answer three questions, and make each answer a test.** Where else does the same mistake sit, in the code next to it and in every other way to the same wrong result? What has it already saved, sent or counted wrongly, and what becomes of that? What looks like the mistake but is ordinary use, and has to go on working?
+- Collect all findings, fix them in one go, then look at the result yourself once: run the tests, or press only what was fixed together with the main way through, in one run, and take a picture if the look changed. What `tester` made happen counts as the test that failed before. Do not repeat it on the old version.
+- **Then have the fixes checked once by someone else.** Send the `reviewer` that found them the list and the files you changed, in the same message in which you start your own last run, so that neither waits for the other. It says "fixed" or "not fixed" for each and looks for what the fixes broke. Leave this out when the fixes were nothing but text or looks, and in small work also when they are about ten lines or less and each has a test that failed before.
 - Fix **up to 2 rounds**. If something is still left, call `uks:debugger` once to find the cause and fix one last time. If it is still there after that, stop and ask the user. Fixing on without knowing the cause only burns tokens.
 - If a fix would need a lot more code than the trouble it prevents, look for the plain way out first: leave out the extra that causes it, or refuse the case with a clear message.
 - If you think a finding is wrong, do not drop it silently. Say at the end why it was not fixed.
@@ -107,7 +112,8 @@ Do this in few round trips. Every one of them reads the whole conversation again
 - Write the name in `subagent_type` of the `Agent` tool, such as `uks:scout`.
 - **Pass only what is needed.** The path of the plan file, the piece number, the files to look at and the problems to fix are enough, in about 10 lines. Do not paste the conversation or explain the code: the agent reads it. If you name the files, the agent does not search the whole project. If you already know how to run and test it, pass that on.
 - **Match the model to the work.** `scout`, `plan-checker`, `tester` and `guard` already run on Sonnet. `maker` normally runs on the user's model. When you run on a larger model than Sonnet and the piece is easy, call `maker` with `model: "sonnet"`. Easy means that the change is spelled out, touches 1 or 2 files, and a mistake would show up at once: text, settings, a simple function with tests. Keep the user's model for permissions, payments, deleting or converting data, things that happen at the same time, screens, and anything where the approach is still open. If a piece built on Sonnet needs a second round of fixes, switch back to the user's model. Never use a smaller model for `idea`, `reviewer` or `debugger`. Their judgement is what catches the mistakes.
-- For skills that will be used, write the name and the full path of the `SKILL.md` under "Skills to use" in the plan. `maker` has no list of skills and reads them through this path.
+- For skills that will be used, write under "Skills to use" in the plan which part each is for, its name and the full path of the `SKILL.md`. The agents have no list of skills and read them through this path. **Each agent gets the ones for its own work:** `maker` those for the piece it builds, `tester` and `reviewer` those that are about checking, such as trying a screen with the worst data. Name them in the message. Where two disagree, the one whose part it is decides, and what the user has settled stands above both.
+- For something new, name the brief in the plan and the lines that concern this agent. "The bar" and "Thrown away" concern everyone who builds or looks.
 - Do not tell agents that check "there should be no problem" or "you can let this pass".
 - **Look at the first line of the answer.** If the fixed first line is missing, or the answer breaks off, it is not a pass. Have it continue once. If that does not help, tell the user.
 - `Run: not checked` is not a pass either. Say at the end what could not be checked.
@@ -117,6 +123,11 @@ Do this in few round trips. Every one of them reads the whole conversation again
 
 ## What you do not do
 
+- **Nothing gets lost and nothing gets out without one question first,** also when the user said to go on without questions.
+  - Lost: deleting, emptying or overwriting files, saved data or settings that were there before this work, and throwing away changes that are not committed.
+  - Out: passwords, keys, names, phone numbers, addresses or figures of the business that would end up on a page, in a service, with another AI, in a log or in a public place.
+  - Ask for all of it at once: what exactly and how many, whether it can be brought back, and what you suggest instead, such as moving it into a folder next to it. Until they answer, leave it where it is and finish the rest.
+  - No question for what you made yourself in this work, and none for a file the user named in the request to delete it.
 - Do not commit without asking. After a yes, commit with `commit-commands:commit` if it is in your list of skills. Do not push, merge or deploy.
 - Do not install skills or libraries without asking.
 
@@ -129,3 +140,5 @@ Report the following briefly, and if there is git, ask whether to commit. Leave 
 - **Checked:** only what was really run and seen
 - **Not checked:** what, and why
 - **Findings that were not fixed, and opinions**
+- **Where it stands,** if it goes on in another sitting: what works now, what comes next, and that `/uks go on` picks it up
+- **New versions of uks, only if this work wrote the first plan in `docs/plans/`:** ask in one short line whether uks should fetch its new versions by itself from now on. Say that they can skip this if they have answered it before. After a yes, set `"autoUpdate": true` in the entry `uks-agents` under `extraKnownMarketplaces` in `~/.claude/settings.json`, change nothing else in that file, and say that it counts from the next session on. If there is no such entry, do not add one: they can switch it on in `/plugin`, in the Marketplaces tab. Without a yes, leave it as it is.

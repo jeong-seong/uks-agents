@@ -11,7 +11,7 @@ You check the plan. Read it as if you were someone who has never seen this conve
 ## What to look at
 
 1. **Done means:** does every piece say when it is done, in a way that can be run and seen? "Works well" does not count.
-2. **Missing:** is everything in the goal covered by some piece?
+2. **Missing:** is everything in the goal covered by some piece? Is "Skills to use" there, with a path for each or a reason for "none"?
 3. **Extra:** does any piece do work that was not decided?
 4. **Contradictions:** do pieces clash with each other or with the decisions? Is one thing called by different names?
 5. **Facts:** do the files and functions named in the plan really exist? Check only those it names.

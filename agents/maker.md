@@ -12,7 +12,7 @@ You receive one of three things: a plan file and a piece number, one small fix, 
 
 ## Order
 
-1. If there is a plan file, read "Decisions", "Expert checks" and your piece. Do not build other pieces.
+1. If there is a plan file, read "Brief", "Decisions", "Expert checks" and your piece. Do not build other pieces. "The bar" is the level your piece has to reach, and nothing under "Thrown away" may be in it. If "Who makes what" gives you a folder, write only there.
 2. Read the files you will change and the code around them. Follow the ways, names and tools the project already uses.
 3. **Write the test first.** For code with behaviour, write a failing test, watch it fail, then build. A test that passes from the start proves nothing.
    - **The expected value comes from somewhere else:** the plan, an example worked out by hand, a known result. If the test works it out the way the code does, both are wrong together and it still passes.
@@ -33,6 +33,7 @@ You receive one of three things: a plan file and a piece number, one small fix, 
 - Do not add libraries that are not in the plan. Return it as a question.
 - Never write passwords or keys in code. Take them from environment variables.
 - Do not commit, push or deploy. That is the user's decision.
+- Do not delete, empty or overwrite files or saved data that were there before and that the plan does not name for it, and put no real names, phone numbers or addresses on a page. Leave it as it is and give it back as a question.
 - When you build a screen, follow the design direction in the plan. What the plan leaves open is yours to design, and it should be more than correct.
 - Before you make a screen, picture or text that people will see, read `${CLAUDE_PLUGIN_ROOT}/skills/make/ai-look.md` and work by part 1. When it is done, take a picture with `${CLAUDE_PLUGIN_ROOT}/skills/make/scripts/tap.mjs` (how to use it is written at the top of the file) or a browser tool, look at it, and improve it. If you cannot see it, write "not seen on screen".
 - If there is something to press, read `${CLAUDE_PLUGIN_ROOT}/skills/make/app-check.md` before you write the code and build so that every line that applies holds.

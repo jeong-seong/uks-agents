@@ -8,6 +8,22 @@
 
 What it is, who it is for and why, in 2 or 3 lines.
 
+## Brief
+
+Ten lines, one or two sentences each, in the user's words where they had some. `brief.md` explains them. Every line is only true for this thing.
+
+- In the end:
+- For whom:
+- The bar:
+- Thrown away:
+- The craft:
+- Material:
+- This time / not this time:
+- Free hand:
+- How far:
+- Proof:
+- Taste (grows while they look at it):
+
 ## Research summary
 
 - fact (source: file:line or address)
@@ -21,11 +37,17 @@ Approved: YYYY-MM-DD
 - Chosen approach and why:
 - Safety: who can see what, what is kept and for how long, what is left out on purpose. "Stays on this device" if that is all
 - Approaches not chosen and why:
-- Skills to use: installed ones that fit and the user did not turn down. Name and full path of the `SKILL.md`. "None" if there are none
 - Design direction: only if there is a screen or text for people. One thing that could only belong to this product, how the product itself is shown, what each part looks like
 - Left to `maker`: such as drawing details, spacing and sizes
 - Decided without asking (shown to the user after building):
-- Not doing this time:
+
+## Skills to use
+
+This part always stays in the plan. The agents see no list of skills and know only what stands here. Also write down those you have already read yourself. One line with "none" and the reason if nothing fits.
+
+| For which part | Name | Full path of `SKILL.md` | Who reads it |
+|---|---|---|---|
+| look (leads) | | | maker |
 
 ## Rules
 
@@ -58,6 +80,22 @@ Files with unsaved changes from before this work. Left out of the review. "None"
 - Files to touch:
 - Done means (can be run and seen):
   - e.g. after `node cli.js add milk`, the list shows "milk"
+
+## Who makes what
+
+Only for work in several trades or sittings.
+
+| Part | Who | Folder only they write in | Needs from others | Done means |
+|---|---|---|---|---|
+
+## Where it stands
+
+Brought up to date after every part, so that someone who knows nothing of the conversation can go on.
+
+- Works now:
+- Half done, and in which files:
+- Next step:
+- What the user decided on the way:
 
 ## Log
 

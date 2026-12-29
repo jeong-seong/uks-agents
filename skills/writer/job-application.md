@@ -2,6 +2,27 @@
 
 A recruiter reads hundreds of these. What is left afterwards is one fact per answer, so choose it before writing.
 
+## Know the applicant
+
+A letter is only as good as what you know about the person, and a finished older letter shows no more than what fitted that form. So before anything is planned, look at what the material holds about them, and ask for the rest. Skip this part if the user says not to ask, or if the notes from an earlier time already hold it.
+
+**First, files.** Ask them to drop in what they already have: a CV, a career description, a list of courses, a portfolio, certificates, older letters. Word, `.hwpx`, PDF and photos can all be read. An old `.hwp` has to be saved as `.hwpx` or PDF. Say in the same message that they can also just answer the questions below, so nobody has to go and look for a file.
+
+**First round, what there is.** In that same message, up to 4 questions about what the material does not show, as a form with choices where the app has one. Say that a few words each will do and that anything can be skipped.
+
+- Studies: subject, the project, paper or course they put the most into
+- Work: jobs, internships, part-time jobs, military service, with roughly how long
+- Around it: clubs, student council, volunteering, competitions, something they built or ran on their own
+- Certificates, languages, prizes, and what they are learning now
+
+Small things count. A year behind a till or a group project that nearly failed often answers a question better than a prize. Do not ask for what the material already says. A CV gives the names and dates. What happened there is still to be asked.
+
+**Second round, what these questions need.** Put the questions of the form beside what you now know and choose the one or two experiences for each. Then ask only about those, again up to 4 in one message: when it was and how long, what went wrong and what else they could have done, which part was theirs and which the others', what came of it and how they knew. And once: what made them pick this employer and this job, as they would tell a friend.
+
+**Keep it.** Write what they told you into one file next to the material, `경험_정리.md` or the like in their language: one part per experience with when, how long, their own part, what happened, the result, and in their words where they said it well. Next time read it first and ask only for what is new. No names of people, no address, no birth date, no ID numbers, and do not ask for them.
+
+What stays unanswered stays out of the text, and is named when you hand it over.
+
 ## Before writing
 
 1. **The posting and the question decide, not the best story.** Take the duties, requirements and preferred skills from the posting. For each question write down what it tests. "Why us" tests whether they know what the job does. "A hard problem" tests how they think. "Working with others" tests what they do when people disagree. A question with ①② parts gets an answer to every part.
@@ -10,14 +31,30 @@ A recruiter reads hundreds of these. What is left afterwards is one fact per ans
 4. **List every result in the material that has a before and an after**, across all files. A strong one that is left out should be left out on purpose, not overlooked. Then **match**: which experience shows the tested ability most clearly, through the applicant's own decision? This is often not the biggest project. Each answer gets its own main experience. If one has to appear twice, show a different side of it: the technical problem once, the disagreement in the team another time.
 5. If a requirement is not met, do not dress something up as it. Say nothing, or name the nearest real experience and what they are learning.
 
+## The sheet
+
+Fill this in for every answer before a sentence of it is written, and save it in the plan file. The writer works from it.
+
+- **Asked:** each single thing the question asks, one line each, in the question's words: the reason, the period, the difficulty, their own part. Beside each, the one sentence that answers it head-on. "How do you deal with criticism?" is answered by how they deal with it, not by a story from which the reader could guess it.
+- **Scene:** what they noticed, what else it could have been or what else they could have done, why they went this way, how they knew that it had worked. The why and the check are usually in the material, and they are the first things to get lost when space is short. Copy them here in the material's own words.
+- **Result:** one, with its before and after. A second result goes to another answer or stays out.
+- **There:** when this work goes wrong at this employer, who is hit first, and what happens to them. Then the same ability at work in that moment.
+- **Build:** how this answer opens and how it ends, different from the others. See the next part.
+- **Only they know:** what the question asks and the material does not hold, such as how long they kept to it, when it was, why they want this job. It belongs into the second round of questions. Without an answer, write what the material carries, and name the gap first when you hand the text over.
+
 ## The shape of an answer
 
-- **First sentence: the answer, with the result.** "I led a team of four and cut the average error from 17 cm to 8 cm" tells more than "I value cooperation".
+- **The first sentence answers the question, the way they would say it across a table.** Not a principle and a figure pressed into one line: the figure comes where it happens in the story.
+- **No two answers have the same build.** Result, situation, steps, figure, promise, three times over, is what gives a machine away, however good each answer is. One can open on the position, one on the moment when something looked wrong, one on what they want to do there. One ends on what came of it, one on a named day at this employer, one on what they still do the same way.
+- **Keep the moment of doubt.** The easy way that lay open, and what was wrong with it, is the sentence readers believe.
 - **What was wrong, and why it mattered**, in one or two sentences. Long background is the most common waste.
-- **The judgement.** What could have been the cause, what they chose, and on what grounds: "Two causes were possible. I proposed to decide by the flight logs instead of by opinion." This is the part others cannot copy.
+- **The judgement.** What could have been the cause, what they chose, and on what grounds: "It could have been the supplier or our own scale. I weighed ten sacks myself before calling anyone." This is the part others cannot copy.
 - **What they did**, in the order it happened, with the real names of tools and methods, only as much as this reader follows. A personnel officer reads it too.
 - **The result, before and after.** A number with its starting point. Without a number, something that can be checked: what was handed in, adopted, corrected, still used.
 - **The way back to this job.** One or two sentences on which named task or system of this employer this helps with, and how. This has to be the same ability the story showed.
+- **As strong as the material, no stronger.** "Knew little about it" does not become "knew nothing", and what the team reached does not become "I reached". What could go wrong there is told with "can".
+- **One thought to a paragraph.** A sentence with three steps in it leaves none behind: keep the step that decided the matter. When space is short, a step goes before the reason does.
+- **Words the personnel officer knows.** A technical term stays if the posting uses it. Otherwise say what the thing does.
 
 ## The usual questions
 

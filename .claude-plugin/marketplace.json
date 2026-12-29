@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "uks",
-      "description": "Talks your idea through, builds it, reviews it, then runs it to see if it works. Nine subagents, and you make the decisions.",
+      "description": "Turns one line into a full brief by asking, then directs nine subagents and your skills to build, review and run it. You make the decisions.",
       "source": "./"
     }
   ]

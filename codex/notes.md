@@ -5,7 +5,7 @@ The files in `skills/` and `agents/` were written for Claude Code. Everything in
 | In the files | In Codex |
 |---|---|
 | `$ARGUMENTS` | what the user wrote after the skill name |
-| `/uks:make`, `/uks:idea` and so on | `$uks:make`, `$uks:idea` and so on. Write it this way when you mention one to the user |
+| `/uks`, `/uks:make`, `/uks:idea` and so on | `$uks:uks`, `$uks:make`, `$uks:idea` and so on. Write it this way when you mention one to the user |
 | `${CLAUDE_PLUGIN_ROOT}` | the folder above this one, which holds `agents/`, `skills/` and `codex/` |
 | `${CLAUDE_SKILL_DIR}` | the folder of the `SKILL.md` you are reading inside `skills/`, not the short one inside `codex/skills/` |
 | the `Agent` tool with `subagent_type: uks:<name>` | `spawn_agent`, as described below |
@@ -21,7 +21,9 @@ The files in `skills/` and `agents/` were written for Claude Code. Everything in
 - **Ask in your last message, and then stop.** Do not use a question tool that lets you go on working, such as `request_user_input_async`. You would build on a guess while the user is still reading, and the question would be buried. Write the question as the last line of the message, with the choices above it, and end the turn.
 - **Before that message, wait for the agents you started for it,** so that what they found is in it.
 - **Only the last message stays open.** What you send while working folds away when the turn ends. So the last one holds everything the user needs, complete: all the ideas with your recommendation, the skills that fit, the summary, the question, the report. Write it once, there. While you work, send no more than one short line about what you are doing.
-- **Look for the line about skills before you send** the first message with ideas, first screens or a summary. The user should read there which installed skill you will use and what this thing gets out of it, and what `scout` found beyond that, with its address. Mentioning a skill while you work does not count.
+- **Leave out the question about new versions of uks** at the end of a report. It is about a setting of Claude Code.
+- **The survey is written in the chat,** one round per message: questions numbered 1 to 4, answers a to d, each on its own line, and the line that "1b 2a,d 3c" is enough.
+- **Look for the line about skills before you send** the message with the three first screens, or without those the summary. The user should read there which installed skill you will use and what this thing gets out of it, and what `scout` found beyond that, with its address. Mentioning a skill while you work does not count.
 
 ## Calling agents
 
@@ -43,6 +45,7 @@ Official means something else here. **Use OpenAI's own skills, not Claude's plug
 
 - Already there: the skills that come with Codex, in `~/.codex/skills/.system/`. The user's own skills are in `~/.codex/skills/`, `~/.agents/skills/` and `.agents/skills/` of the project.
 - To install: OpenAI's plugins, https://github.com/openai/plugins. `codex plugin list -m openai-curated` shows them, and the user installs one with `codex plugin add NAME@openai-curated`. Look at what the skills inside do before you recommend one, and name it only if it would clearly help with this job. The older list `openai/skills` is no longer looked after. Do not recommend from it.
+- Pictures you make yourself here, with `imagegen`. That is the first thing to think of where `studio.md` speaks of ways to get pictures: characters, backgrounds, textures, icons and illustrations, in one style. Save each under its final name in the project, and look at it before you order the next. Do not start another Codex from within Codex.
 - Use one where it fits a step: `imagegen` for pictures, `build-web-apps` for a screen when the user has no design skill of their own, `game-studio` for a game in the browser, `codex-security` when `guard` found something that needs a closer look. If it is not installed, do the step without it.
 - When `scout` is asked to recommend skills, put this in its message: "Look at the skills in the Codex folders and in `openai/plugins` first, then on skills.sh and GitHub for skills that work in Codex. Leave out Claude plugins."
 

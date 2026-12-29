@@ -1,12 +1,14 @@
 # tap.mjs for Windows computers without Node. Same arguments, same steps, same answer:
-#   powershell -NoProfile -ExecutionPolicy Bypass -File tap.ps1 index.html --script steps.js --size 390x844 --now 2026-03-01T08:00:00+09:00 --zone Asia/Seoul
+#   powershell -NoProfile -File tap.ps1 index.html --user-agreed --script steps.js --size 390x844 --now 2026-03-01T08:00:00+09:00 --zone Asia/Seoul
+# --user-agreed: the user has said yes to a separate, empty test browser with the walls between pages switched off.
 # Without --script it lists what can be pressed. Save the steps as a UTF-8 file.
 $ErrorActionPreference = 'Stop'
 $utf8 = New-Object System.Text.UTF8Encoding $false
 try { [Console]::OutputEncoding = $utf8 } catch {}
-$o = @{ size = ''; now = ''; zone = ''; script = '' }; $page = ''
-for ($i = 0; $i -lt $args.Count; $i++) { $a = [string]$args[$i]; if ($a -match '^--(size|now|zone|script)$') { $o[$Matches[1]] = [string]$args[++$i] } elseif (-not $page) { $page = $a } }
+$o = @{ size = ''; now = ''; zone = ''; script = '' }; $page = ''; $agreed = $false
+for ($i = 0; $i -lt $args.Count; $i++) { $a = [string]$args[$i]; if ($a -match '^--(size|now|zone|script)$') { $o[$Matches[1]] = [string]$args[++$i] } elseif ($a -eq '--user-agreed') { $agreed = $true } elseif (-not $page) { $page = $a } }
 if (-not $page) { 'Which page? For example: tap.ps1 index.html --script steps.js'; exit 2 }
+if (-not $agreed) { 'This way starts a separate, empty browser in which the walls between pages are switched off, and opens only the page under test in it. Ask the user whether it may, then add --user-agreed. Without a yes, write that the screen was not checked.'; exit 2 }
 $here = (Get-Location).ProviderPath
 function Full($f) { [IO.Path]::GetFullPath([IO.Path]::Combine($here, $f)) }
 if ($page -notmatch '^https?:') { $page = Full $page; if (-not (Test-Path -LiteralPath $page)) { "No such file: $page"; exit 2 } }
@@ -39,6 +41,6 @@ try {
 } finally {
   # Ends the browser and deletes its folder without keeping anyone waiting.
   $clean = "if ('$($chrome.Id)') { taskkill /PID '$($chrome.Id)' /T /F }; for (`$i = 0; `$i -lt 60 -and (Test-Path -LiteralPath '$($dir.Replace("'", "''"))'); `$i++) { Remove-Item -Recurse -Force -LiteralPath '$($dir.Replace("'", "''"))' -ErrorAction SilentlyContinue; Start-Sleep 1 }"
-  Start-Process powershell.exe -WindowStyle Hidden -ArgumentList '-NoProfile', '-EncodedCommand', ([Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($clean)))
+  Start-Process powershell.exe -WindowStyle Hidden -ArgumentList '-NoProfile', '-Command', "`"$clean`""
 }
 exit $code
