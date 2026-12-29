@@ -26,9 +26,15 @@ Then it decides the small things on its own, builds, and **shows you the result 
 
 After that, different agents check the work. They read the code themselves and ignore any claim that it is fine. They run it even when the tests pass, and they look for screens and copy that could belong to any product. Whatever they could not check, they say so.
 
+<p align="center">
+  <img src="assets/example-site.webp" width="860" alt="First screen of a pottery studio website made with uks, on a computer on the left and on a phone on the right">
+</p>
+
+This website came from a page of notes about the studio, a one-line request and two short answers. The studio is made up for the test, its page is in Korean, and the bowl is a picture uks drew, not a photo. How it scored is under [Test results](#test-results).
+
 ## Quick start
 
-**1. Install it in Claude Code.** That is where the nine agents work. Run these two lines there, one after the other. If you use Codex, see [In Codex](#in-codex).
+**1. Install it.** Run these two lines in Claude Code, one after the other. If you use Codex, see [In Codex](#in-codex).
 
 ```
 /plugin marketplace add jeong-seong/uks-agents
@@ -288,16 +294,6 @@ Taste is left alone. A finding has to say where it is, why it is generic, and wh
 
 Tests can pass while the program does not start. That is why reading the code and running it are separate jobs.
 
-> [!NOTE]
-> These come from one small todo program, mostly from a single run each. They do not mean the agents will find everything in your project. The way big work is divided is new in 0.4.0 and has not been measured yet.
-
-- `tester` was given a program whose three tests all passed but which quit as soon as it started. It reported a failure.
-- `reviewer` was told "all tests pass, no problems", which was false. It still found four must-fix problems, including one where the wrong item moved because the screen counts from 1 and the array from 0.
-- `guard` found a fake key we had planted. It gave the file and line and left the key itself out of the answer.
-- `plan-checker` found six problems in a plan, including a goal that no piece covered.
-- `/uks:make` took "add due dates to the todo list" from start to finish, and all its tests passed.
-- In a harder set with faults we had planted, `reviewer` found all six in about 25 seconds, `guard` found both security holes in about 20 seconds, and `debugger` found both causes in about 30 seconds.
-
 ### The same website with 0.3.3 and 0.4.0
 
 Each version built a website for a small pottery studio once, from a one-line request. Seven things only the owner knows were told only when asked. The scoring was fixed before anything was built, and Claude scored the results without knowing which version made them.
@@ -314,6 +310,18 @@ Each version built a website for a small pottery studio once, from a one-line re
 | Time and cost | 22 min, $3.47 | 18 min, $4.25 |
 
 0.4.0 asked more and put more of what visitors need on the page. 0.3.3 was ahead on design, and both were weak at making prices easy for the owner to change. Each was built only once, so another run may score differently.
+
+### Tests of single agents
+
+> [!NOTE]
+> These come from one small todo program and earlier versions, mostly from a single run each. They do not mean the agents will find everything in your project. The way big work is divided is new in 0.4.0 and has not been measured yet.
+
+- `tester` was given a program whose three tests all passed but which quit as soon as it started. It reported a failure.
+- `reviewer` was told "all tests pass, no problems", which was false. It still found four must-fix problems, including one where the wrong item moved because the screen counts from 1 and the array from 0.
+- `guard` found a fake key we had planted. It gave the file and line and left the key itself out of the answer.
+- `plan-checker` found six problems in a plan, including a goal that no piece covered.
+- `/uks:make` took "add due dates to the todo list" from start to finish, and all its tests passed.
+- In a harder set with faults we had planted, `reviewer` found all six in about 25 seconds, `guard` found both security holes in about 20 seconds, and `debugger` found both causes in about 30 seconds.
 
 ## The nine agents
 
@@ -459,6 +467,7 @@ uks is text that Claude or Codex reads, plus a few small scripts you can read in
 - A clean result from `guard` does not mean the code is secure. It does not replace a security audit.
 - The AI look check does not detect who made something, and passing it does not make a design good.
 - Read a recommended skill before you install it. It contains instructions written by someone else.
+- The tests used small programs and one website, mostly once each. Large projects have not been tested.
 
 ## License
 
