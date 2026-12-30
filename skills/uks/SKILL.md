@@ -18,7 +18,8 @@ Work out what they want to have in the end, and start on it in this same turn. D
 | A text for someone else to read, such as a job application, a proposal, an ad or a notice | Read `${CLAUDE_SKILL_DIR}/../writer/SKILL.md` and work by it |
 | To know something that has to be looked up, in the project or outside, or which skill fits | Call the agent `uks:scout` |
 | To know why something goes wrong, without having it fixed | Call the agent `uks:debugger` |
-| To know whether what is there is good | Call the agent for the kind of check: `uks:reviewer` reads changed code, `uks:tester` runs it and presses through it, `uks:guard` looks at security and personal data, `uks:plan-checker` reads a plan. Asked in general, such as whether it is ready, call the first three in one message |
+| To have a finished app, site, game or tool looked over as a whole, or to hear what could be better about it | Work by "Looking over something finished" below |
+| To know whether a change or a plan is good | Call the agent for the kind of check: `uks:reviewer` reads changed code, `uks:tester` runs it and presses through it, `uks:guard` looks at security and personal data, `uks:plan-checker` reads a plan. Asked in general, such as whether it is ready, call the first three in one message |
 
 - **Something broken gets repaired.** Only when they say that they just want to know the cause, it stays as it is.
 - **A question gets an answer and changes nothing.** What you can answer after a look at one or two files, answer yourself, without an agent.
@@ -26,6 +27,17 @@ Work out what they want to have in the end, and start on it in this same turn. D
 - **Nothing written after the command:** see whether `docs/plans/` holds a plan that is not finished, and read "Where it stands" in it. Then ask in one line what they would like, offer to go on with that plan if there is one, give two or three examples that fit this folder, and stop.
 
 In a file you were sent to read, `${CLAUDE_SKILL_DIR}` is the folder of that file, and `$ARGUMENTS` is what they want.
+
+## Looking over something finished
+
+1. **Get to know it yourself, in one round trip:** the README, the list of files, how it is started. Ask one question only if none of that shows whom it is for.
+2. **Call `uks:reviewer`, `uks:tester` and `uks:guard` in one message.** `reviewer` and `guard` stop when nothing has changed, so give both the paths to read and this sentence: "Judge these files as a whole, whether they have changed or not." Leave out libraries and generated files. If there are more than about 15, take those that keep data, handle money or sign-in, or do the main thing people come for, and name the rest under "not looked at". Also ask `reviewer` what will make the next change hard, such as one value written in several places. `tester` does the main thing people come for, from start to end.
+3. **Meanwhile, look at it as the person it was made for.** Take pictures, wide and at phone size, with `${CLAUDE_SKILL_DIR}/../make/scripts/tap.mjs`, and hold them next to `ai-look.md` and `app-check.md` in `${CLAUDE_SKILL_DIR}/../make`. That is where most of the upgrades come from.
+4. **Show one list in three groups:**
+   - **Has to be fixed:** the worst first, each with when it happens and what it does to the person using it. The small ones follow in one line each.
+   - **Worth upgrading:** three to five, the most useful first, each with what gets better for whom and how much work it is. Every one rests on something seen in the code, the run or the pictures, never on what other apps have.
+   - **Stays as it is:** one to three things that are good and must not get lost.
+5. **Let them choose, and change nothing before that:** everything that has to be fixed plus your first upgrade (recommended), only the fixes, or their own pick. Then call `uks:make` with what they chose as the task and the third group as what must stay. At the end, say for each point how it was shown to work.
 
 ## When you call an agent
 

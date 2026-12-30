@@ -39,7 +39,7 @@ People cannot list what they need. They can tell you what happened, and while th
 
 ## The survey
 
-Once an idea is picked, ask how it goes in their life with a survey of two rounds, and a third about the level when people will look at it, play it, read it or present it. Pressing an answer is easier than writing one, and the answers next to each other bring back what people forgot to mention.
+Once an idea is picked, ask with a survey. **Stop 1 is about their life:** the first and the second round when people will come back to the thing, the first alone when they only look at it or read it, such as a website or slides. **Stop 2 is the round about the level,** always. Pressing an answer is easier than writing one, and the answers next to each other bring back what people forgot to mention.
 
 **First round: four questions, each from another corner of "Go where you know least".** One of them is about the last time it really happened. The answers are scenes from their day, not features: "I stood in the shop and did not know what was at home", not "a shopping list". They come from the research, from complaints about today's products and from what they said. Where several can be true at once, let them pick several, and say so.
 
@@ -49,9 +49,9 @@ Once an idea is picked, ask how it goes in their life with a survey of two round
 - **your guesses:** things that often happen around such a thing and that nobody lists, to tick as many as are true. For house plants: somebody else waters while I am away, a few of them belong to my mother, I buy the soil in two shops, the labels are too small for me to read. Take them from different corners: another person who does part of it, somebody it belongs to, the same thing kept in two places, several things handled as one, a day of the week that is different, something that only comes every few months, eyes, hands and noise while they use it. What they tick goes into the thing. What they did not tick stays out.
 - what is hard to change later and still open: money, who may see it, what is kept about people. Your recommendation comes first
 
-**Third round: how good, and with what.** Up to four questions about real examples, what it must never be, what they can give you and how far to go now. "The round about the level" in `brief.md` has them. Add a question here if an answer before opened something big.
+**The round about the level: how good, and with what.** `brief.md` has its four questions. Add a question here if an answer before opened something big.
 
-Before each round after the first, say in one line how many are left, so that nobody wonders when it ends. Leave out a question whose answer would not change what you build. Three questions that count beat four with a filler, and when a round has nothing left to ask, it is dropped.
+Before each round after the first, say in one line how many are left, so that nobody wonders when it ends. In the rounds about their life, three questions that count beat four with a filler.
 
 **How to show it.** With a tool that shows questions with answers to press, such as `AskUserQuestion`, use that: up to 4 questions in one call, 2 to 4 answers each, `multiSelect` where several can be true. Each question has to make sense by itself, because the text above it may be hidden. Guesses go into two of the questions if there are more than four. Without such a tool, write it in the chat: the questions numbered 1 to 4, the answers a, b, c, d, each on its own line, and one line that says "1b 2a,d 3c" is enough and that their own words are just as good.
 

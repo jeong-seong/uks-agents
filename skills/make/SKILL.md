@@ -38,8 +38,8 @@ For every task, first see which field it belongs to: mobile games, payments, dat
 |---|---|---|---|
 | Small work | a fix, a bug or a feature where the behaviour is clear and about 3 files change | you build it → reviewer + (guard) | 1 to 2 |
 | Bug | something is broken, and one reading does not show why, or the fix is bigger than small work | (debugger) → maker → reviewer + (tester) | 2 to 4 |
-| New feature | everything else: a new screen or page, open questions about what it should be, or many files | (scout) + (idea) → (plan-checker) → you build it, or (maker) per piece → reviewer + (tester) + (guard) | 2 to 8 |
-| Thorough | a new feature that you judged to need careful work (step 2.5 of `new-feature.md`), or the user said "thorough" or "꼼꼼히" | scout 2 + idea → plan-checker → you build it, or maker per piece → reviewer + tester + guard | 7 to 10 |
+| New feature | everything else: a new screen or page, open questions about what it should be, or many files | (scout) + (idea) → the four stops with the user → (plan-checker) → you build it, or (maker) per piece → reviewer + (tester) + (guard) | 2 to 8 |
+| Thorough | a new feature that you judged to need careful work (step 2.5 of `new-feature.md`), or the user said "thorough" or "꼼꼼히" | scout 2 + idea → the four stops with the user → plan-checker → you build it, or maker per piece → reviewer + tester + guard | 7 to 10 |
 
 The counts assume nothing needs fixing. If small work turns out bigger than you thought, say so and switch.
 
@@ -75,7 +75,7 @@ Leave out the ones that run a whole process or a review of their own, such as `f
 Read `${CLAUDE_SKILL_DIR}/new-feature.md` and `${CLAUDE_SKILL_DIR}/brief.md` completely and work by them. Read them in the same message as `git status` and the first files, so that nothing waits. For small work and bugs you do not need them. Two more, only when they apply:
 
 - `${CLAUDE_SKILL_DIR}/kinds.md`, the part that fits: a game, slides, a spreadsheet, something printed, pictures or video or 3D, automation, a program to install, or several things that belong together
-- `${CLAUDE_SKILL_DIR}/studio.md`: it takes more than one sitting, needs several trades, or needs pictures, sound or 3D that you cannot make yourself
+- `${CLAUDE_SKILL_DIR}/studio.md`: it takes more than one sitting, needs several trades, or it is something people look at, play or listen to and the user has not handed you its pictures, sound or 3D. Being able to draw them in code is no reason to skip it. Then read part 1 and take its one look at the computer **before your first question**, because question 3 in `brief.md` offers what you find
 
 ## Bug
 
@@ -91,7 +91,7 @@ If the cause was not found, do not fix anything. Report what was confirmed and a
 Do this in few round trips. Every one of them reads the whole conversation again.
 
 1. Read all related files in one go, together with `git status --short`. For a bug, repeat the symptom once, in one command. If you still cannot point to the line, treat it as a "Bug".
-2. Say in a few lines what will change and what you decided without asking, and get a yes. If the user said to go on without questions, say it and go on. There is no plan file.
+2. Say in a few lines what will change and what you decided without asking, and get a yes. **For something new, however complete the request is, these lines end with the one skill that fits it best, what it is for and why, or that none does, and no file is written before they answer.** If the user said to go on without questions, say it and go on.
 3. Write the tests, all of them in one edit: what was asked for, the edges, wrong input, something that does not exist (an unknown id gets an error, never a silent "done"), the same call twice, and the expert checks. For a bug, or a change to behaviour that exists already, run them once before touching the code and see them fail for the right reason. For something entirely new, send tests, code and documentation in one message. A test that fails because the file does not exist yet tells you nothing.
 4. Write the code, all of it, then run the tests. **For a bug, change what the wrong result needs, on every way that leads to it, and nothing else.** No extra checks of input, conversions or settings that nobody asked for: each one is a new place for a mistake. What else you notice goes into the report, one line each. If the README or the help text describes what changed, correct it in the same step. If there is a program to start, start it once and do what the user would do.
 5. **Do not wait for the check.** As soon as the code is written, call it in the background, in the same message in which you run the tests, and prepare the report while it reads. If the tests make you change something after that, tell it which function. Call `uks:reviewer` with the task in the user's own words, the files you changed, the expert checks and what you decided without asking. If one of the reasons for `guard` in the list above applies, call `uks:guard` in the same message, however small the work is. Do not run more checks of your own while they work or after that.
