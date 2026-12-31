@@ -4,10 +4,10 @@ For work that takes more than one sitting, that needs several trades (code, pict
 
 ## 1. What there is to work with
 
-Look once, in one command, and only at whether it is there: tools in this session that make pictures, sound, video or 3D, other AI programs on the computer (`codex`, `gemini`), Blender, ffmpeg, Node, Python. Then choose **what fits this work and this computer.** There is no fixed order, and two of them can go together:
+Look once, in one command, and only at whether it is there: tools in this session that make pictures, sound, video or 3D, connected services (MCP), other AI programs on the computer (`codex`, `gemini`), Blender, ffmpeg, Node, Python. Then choose **what fits this work and this computer.** There is no fixed order, and two of them can go together:
 
-- **A tool in this session** that makes what is needed.
-- **Another AI the user already has.** Some make pictures, some are good at watching a video. Ask once for the whole work: what it would make, that it uses up their allowance there, and what gets sent to it. After a yes, look at its `--help` first, because options change. Hand over a written order like one for an agent: the lines of the brief that matter, size, format, name of the file, the one folder it may write into. Give it no more rights than that folder. Order one piece, check that the file is there, look at it, then order the rest.
+- **A tool or connected service in this session** that makes what is needed or holds it. Say what you would read there, and ask. Writing, sending or publishing there needs its own yes each time. Agents with a fixed list of tools cannot reach it: read it yourself and hand over what matters.
+- **Another AI the user already has,** for pictures or to watch a video. Ask once for the whole work: what it would make, that it uses up their allowance there, and what gets sent to it. After a yes, look at its `--help` first, because options change. Hand over a written order like one for an agent: the lines of the brief that matter, size, format, name of the file, the one folder it may write into. Give it no more rights than that folder. Order one piece, check that the file is there, look at it, then order the rest.
 - **What the user has:** photos, drawings, a logo, a recording. Say exactly which ones, and how to take them.
 - **Free collections** whose licence allows this use. Note file, address and licence in `CREDITS.md`. A picture found in a search or on an example site is not free.
 - **Blender,** if it is there or they want to install it. Write the script, run it without a window (`blender --background --python file.py`), look at the rendered picture, correct it. Strong for rooms, products, vehicles and whole scenes, and it exports to the web as `.glb`.

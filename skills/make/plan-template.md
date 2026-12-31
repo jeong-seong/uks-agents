@@ -4,6 +4,15 @@
 - Kind: new feature (normal / thorough)
 - State: planning / approved / building / checking / done
 
+## What the user answered
+
+Their words or numbers, not yours. "You decide" is an answer too: write what you took. **While a line is empty, nothing gets built.** Go back to that stop.
+
+- 1. Their life:
+- 2. The level (closest example, never, what they give and which tool, how far):
+- 3. The pick (which of the three first screens, which skills and connected services):
+- 4. The yes to the short brief (date):
+
 ## Goal
 
 What it is, who it is for and why, in 2 or 3 lines.
@@ -31,8 +40,6 @@ Ten lines, one or two sentences each, in the user's words where they had some. `
 - What is current and used here: trend (date, source) → how it shows up. "None" with the reason if nothing fits
 
 ## Decisions
-
-Approved: YYYY-MM-DD
 
 - Chosen approach and why:
 - Safety: who can see what, what is kept and for how long, what is left out on purpose. "Stays on this device" if that is all

@@ -109,7 +109,7 @@ uks uses your own Claude or ChatGPT allowance. Measured once or twice each in sm
 | Review a small change | about 25 s | about $0.15 |
 | Find and fix a bug | about 3.5 min | about $1 |
 | A small website | about 18 min | about $4 |
-| A phone app, from the first question to the finished app | about 20 to 35 min | about $6 to $10 |
+| A phone app, from the first question to the finished app | about 15 to 35 min | about $10 |
 
 [How uks keeps it down](docs/guide.md#how-uks-keeps-it-down)
 

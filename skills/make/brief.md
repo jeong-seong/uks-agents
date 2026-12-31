@@ -31,11 +31,11 @@ Fill them in this order: their words, then what you and `scout` know, then quest
 
 ## The round about the level
 
-This is the third round of the survey in `idea-talk.md`. It is for things people look at, play, read or present. Leave it out for a plain tool someone builds for themselves, and leave out every question that is answered already or whose answer would change nothing. Up to four questions in one call, with answers to press, your recommendation first:
+This is stop 2, in a message of its own. All four questions in one call, without those they have answered already. A plain tool that nobody looks at needs no example. The rest stays. Ask with answers to press, your recommendation first:
 
 1. **Which of these comes closest?** Two or three real examples that go in clearly different directions, each as a link in the chat with one line on what stands out there and what it would mean for theirs. They can answer "a bit of 1 and 2", "none of these" or "you decide". Name only what `scout` or you opened just now, and describe only what you have really seen or read there. The examples are there to talk about taste. Do not copy their layout, pictures, words or colours. Without any of them the result has to be just as finished.
 2. **What must it never be?** Several answers may be true. Make them scenes for this very thing, such as "I have to explain it first" or "it looks like all the others".
-3. **What can you give me?** Their own photos, a logo and colours, a file they use today, nothing. If their computer has another AI or a tool that would clearly lift this work, that is one of the answers. Part 1 of `studio.md` says how to use it.
+3. **What can you give me?** Their own photos, a logo and colours, a file they use today, nothing. **Each tool on their computer and each connected service that would clearly lift this work is an answer of its own, by its name,** such as "Codex on this computer draws the pictures", with what it uses up and what gets sent to it. You know which are there from part 1 of `studio.md`, which also says how to use them. Picking that answer is their yes.
 4. **How far do we go now?** One part finished completely, and then they decide (usually the best start). Everything, in several sittings. A quick draft. Say in half a sentence what they will hold in their hands after today with each.
 
 For things people choose with their eyes, such as food, rooms, clothes or things made by hand, question 3 says what the photos should show. Three to eight taken by daylight with a phone are enough. Without photos, plan it so that it is complete without them, and never show someone else's work as theirs.
