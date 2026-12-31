@@ -383,6 +383,7 @@ uks is text that Claude or Codex reads, plus a few small scripts you can read in
 
 - `skills` and `install-skill`: find and compare skills, and save the files of one you said yes to. No program inside a skill is run.
 - `talk`: takes what you wrote and the final answers out of this conversation and saves them as a file. Right after a long conversation was shortened, a hook runs it once by itself and shows Claude again what you said and decided since the last time, only in a conversation that worked with a decision file. It adds about 9,000 characters at most. Claude Code only.
+- `room`: looks whether the [workroom](https://github.com/jeong-seong/uks-room) is installed. If not, uks asks once, and after a yes it installs the plugin `uks-room` (about 10 MB). Claude Code only.
 
 **Sends**
 - What you type and the files that are read go to Claude or Codex, as with everything you do there.
@@ -396,6 +397,7 @@ uks is text that Claude or Codex reads, plus a few small scripts you can read in
 - Next to the plan, a decision file (`-decisions.md`): one line for each thing that was decided or mended, and when. If a long conversation gets shortened, uks goes on from there.
 - `docs/talk/`: one file for each conversation. It is only copied out of the record Claude Code keeps, so it costs no tokens. Git leaves the folder out, and what looks like a key or password is blanked, but do not rely on that. Each time three earlier conversations have piled up, uks asks whether they can be deleted.
 - Skills you had it install, in `.claude/skills/`. One that was taken out or replaced is not deleted but kept next to it in `skills-before`.
+- In `~/.claude/plugins/data/`: your one answer about installing the workroom.
 - In the temporary folder of your computer: first screens, pictures and copies made for a review. uks does not send them anywhere. They stay until you or your computer clear that folder.
 - uks keeps no profile of you. In the next conversation it knows only what stands in this project.
 

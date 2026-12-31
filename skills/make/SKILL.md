@@ -73,7 +73,7 @@ Leave out the ones that run a whole process or a review of their own, such as `f
 
 ## New feature and thorough
 
-Read `${CLAUDE_SKILL_DIR}/new-feature.md` and `${CLAUDE_SKILL_DIR}/brief.md` completely and work by them. Read them in the same message as `git status` and the first files, so that nothing waits. For small work and bugs you do not need them. Two more, only when they apply:
+Read `${CLAUDE_SKILL_DIR}/new-feature.md` and `${CLAUDE_SKILL_DIR}/brief.md` completely and work by them. Read them in the same message as `git status` and the first files, so that nothing waits, **and run `node "${CLAUDE_SKILL_DIR}/scripts/room.mjs"` in that message too. Do what it prints,** and if it does not run, go on without it. For small work and bugs you need none of this. Two more, only when they apply:
 
 - `${CLAUDE_SKILL_DIR}/kinds.md`, the part that fits: a game, slides, a spreadsheet, something printed, pictures or video or 3D, automation, a program to install, or several things that belong together
 - `${CLAUDE_SKILL_DIR}/studio.md`: it takes more than one sitting, needs several trades, or it is something people look at, play or listen to and the user has not handed you its pictures, sound or 3D. Being able to draw them in code is no reason to skip it. Then read part 1 and take its one look at the computer **before your first question**, because question 3 in `brief.md` offers what you find
