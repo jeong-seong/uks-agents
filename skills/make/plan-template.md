@@ -6,7 +6,7 @@
 
 ## What the user answered
 
-Their words or numbers, not yours. "You decide" is an answer too: write what you took. **While a line is empty, nothing gets built.** Go back to that stop.
+Their words or numbers, not yours. "You decide" and "none fits" are answers too: write what you took. With a number, write what it stood for. **While a line is empty, nothing gets built.** Go back to that stop.
 
 - 1. Their life:
 - 2. The level (closest example, never, what they give and which tool, how far):

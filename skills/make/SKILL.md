@@ -27,7 +27,7 @@ For every task, first see which field it belongs to: mobile games, payments, dat
 ## Before you start
 
 1. If the task is empty, ask what to build or fix, and stop.
-2. If `docs/plans/` has an unfinished plan for the same thing, ask whether to continue it. If so, read "Where it stands", the unchecked pieces and the "Log", say in two lines what is finished and what comes next, and go on from there.
+2. If `docs/plans/` has an unfinished plan for the same thing, ask whether to continue it. If so, read "What the user answered", "Where it stands", the unchecked pieces and the "Log", say in two lines what is finished and what comes next, and go on from there.
 3. Look at `git status --short`.
    - If there are unsaved changes, ask whether to go ahead or tidy up first. Once they mix, nobody can tell what to review. If you go ahead, note those files and tell the agents that check.
    - Without git, just go ahead. For the review, pass the file list that `maker` reports.

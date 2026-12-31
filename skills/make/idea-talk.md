@@ -49,7 +49,7 @@ Once an idea is picked, ask with a survey. **Stop 1 is about their life:** the f
 - **your guesses:** things that often happen around such a thing and that nobody lists, to tick as many as are true. For house plants: somebody else waters while I am away, a few of them belong to my mother, I buy the soil in two shops, the labels are too small for me to read. Take them from different corners: another person who does part of it, somebody it belongs to, the same thing kept in two places, several things handled as one, a day of the week that is different, something that only comes every few months, eyes, hands and noise while they use it. What they tick goes into the thing. What they did not tick stays out.
 - what is hard to change later and still open: money, who may see it, what is kept about people. Your recommendation comes first
 
-**The round about the level: how good, and with what.** `brief.md` has its four questions. Add a question here if an answer before opened something big.
+**The round about the level: how good, and with what.** `brief.md` has its four questions. If an answer before opened something big, ask that instead of the one that matters least.
 
 Before each round after the first, say in one line how many are left, so that nobody wonders when it ends. In the rounds about their life, three questions that count beat four with a filler.
 
