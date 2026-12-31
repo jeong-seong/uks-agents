@@ -12,7 +12,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-const given = process.argv.slice(2), offline = given.includes('--offline'), plain = given.filter((w) => w !== '--offline'), cutAt = plain.indexOf('--for'), args = cutAt < 0 ? plain : plain.slice(0, cutAt), needs = cutAt < 0 ? [] : plain.slice(cutAt + 1).map((w) => w.toLowerCase()), open = args[0] === '--open', words = (open ? args.slice(1) : args).map((w) => w.toLowerCase());
+const given = process.argv.slice(2), offline = given.includes('--offline'), plain = given.filter((w) => w !== '--offline'), cutAt = plain.indexOf('--for'), args = cutAt < 0 ? plain : plain.slice(0, cutAt), apart = (ws) => ws.flatMap((w) => w.toLowerCase().split(/[\s,]+/)).filter(Boolean), needs = cutAt < 0 ? [] : apart(plain.slice(cutAt + 1)), open = args[0] === '--open', words = apart(open ? args.slice(1) : args);
 if (!words.length) { console.log('Give a few words, or --open and two or three names.'); process.exit(1); }
 const home = os.homedir(), claude = process.env.CLAUDE_CONFIG_DIR || path.join(home, '.claude'), codex = process.env.CODEX_HOME || path.join(home, '.codex');
 const json = (f) => { try { return JSON.parse(fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, '')); } catch { return {}; } };

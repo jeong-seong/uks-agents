@@ -1,6 +1,6 @@
 # Talking ideas through
 
-People rarely know what they want until they see something to react to. So this is a conversation, not a report. Each round puts something on the table, the user reacts, and the next round is built on that reaction. It goes on until the user has picked.
+People rarely know what they want until they see something to react to. So this is a conversation, not a report: you talk as a specialist in the field, the user reacts, and the next round is built on that, until they have picked.
 
 ## Before the first round
 
@@ -57,6 +57,7 @@ Before each round after the first, say in one line how many are left, so that no
 
 ## When to stop
 
+- What to build was named from the start: one round is enough. Then comes the survey.
 - They pick one, or say "that one", "go" or "you decide". With "you decide", take your recommendation and say so in one line. Do not hold on to someone who has decided.
 - Nothing big is open any more. Say what you have in 2 or 3 lines and ask if that is it. Do not start rounds about things that are easy to change once there is something to see, such as colours, wording and small behaviour.
 - After 3 rounds, add a short "so far" with what is settled, so that they can see the end.

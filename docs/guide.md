@@ -45,7 +45,7 @@ uks writes that page for you. You say what comes to mind and press answers.
 
 ### Four stops where it waits for you
 
-When something new is made, uks asks at four points and goes on only after your answer.
+When something new is made, or something you have is made better, you first pick one of three to five ideas that go in different directions. Then uks asks at four points and goes on only after your answer.
 
 | Stop | What you decide |
 |---|---|
@@ -55,7 +55,7 @@ When something new is made, uks asks at four points and goes on only after your 
 | 4. The yes | The short brief |
 
 - **You decide what is skipped.** "You decide" skips only the question it answers. To hand over everything, say "go on without questions".
-- **Your answers stand at the top of the plan file.** While one of the four lines is empty, nothing gets built and uks goes back to that question.
+- **Your answers stand at the top of the plan file.** While the direction or one of the four answers is missing, nothing gets built and uks goes back to that question.
 - **Some stops are joined.** For a single page, 3 and 4 come together. Without a new screen, 3 is about the skills alone.
 - **Small work asks once.** If you have already written down everything that goes in, you get a few lines on what will be done and say yes. If it is something new, those lines also name one skill that fits, and why.
 
@@ -97,8 +97,8 @@ In Claude Code you can also just say what you want to build. If it is something 
 
 | Kind of task | Agent calls | Order |
 |---|---|---|
-| New feature, checked more | 7 to 10 | scout and idea at the same time, **you answer at the four stops**, plan-checker. What fits into one file and is only for you, uks builds itself. Bigger work, money, other people's data, or anything you called `thorough` yourself goes to maker piece by piece with a reviewer after each. reviewer, tester and guard check it together, and **you look at it** |
-| New feature | 2 to 8 | (scout), (idea), **you answer at the four stops**, (plan-checker), uks builds it or (maker) builds it piece by piece, **you look at it**, then reviewer, (tester) and (guard) together |
+| New feature, checked more | 7 to 10 | idea and scout at the same time, **you pick a direction and answer at the four stops**, plan-checker. What fits into one file and is only for you, uks builds itself. Bigger work, money, other people's data, or anything you called `thorough` yourself goes to maker piece by piece with a reviewer after each. reviewer, tester and guard check it together, and **you look at it** |
+| New feature | 2 to 8 | idea and (scout) at the same time, **you pick a direction and answer at the four stops**, (plan-checker), uks builds it or (maker) builds it piece by piece, **you look at it**, then reviewer, (tester) and (guard) together |
 | Bug | 2 to 4 | (debugger), **you approve**, maker, then reviewer and (tester) together |
 | Small work | 1 to 2 | **you approve** (for something new, the skill as well), uks builds it in the conversation, then reviewer and (guard) together |
 
@@ -120,7 +120,7 @@ This is a real answer, shortened and translated from Korean.
 
 1. **Safety question.** Only when something new keeps things about other people, is opened by others, or takes money or bookings. You say who may see it. For something only you use, there is no question.
 2. **Research.** uks reads the related code. `scout` joins in when something has to be looked up or the project is large. You do nothing, unless there are unsaved changes or an unfinished plan to ask about.
-3. **Idea discussion.** If it is still open what to build, `idea` brings three to five different directions. You give your opinion and pick one, mix them, or drop them all.
+3. **Idea discussion.** `idea` brings three to five different directions: what it could be, or, if you have named it already, ways it could work. For something you have, they are about what to change. You give your opinion and pick one, mix them, or drop them all.
 4. **Decisions.** Two or three short surveys, up to four questions each: how it goes in your life, the level you want, and what is hard to change later, such as money, permissions and stored data. Pressing numbers is enough.
 5. **Three first screens and the skills.** For a new screen, three real first screens open side by side in your browser. They differ in what you meet first and how you use it, not only in colour. Press one, or type its number in the chat. The chat also names the skills that fit, with the reason, and you take them all, fewer or none. Then you say yes to a short summary.
 6. **Plan check.** For larger or riskier work, `plan-checker` looks for gaps and contradictions in the plan file in `docs/plans/`.
@@ -178,7 +178,7 @@ The answer goes into the plan, and `guard` checks at the end that it was built t
 
 ## Discussing ideas
 
-If it is still open what to build, uks talks it through with you, round by round:
+If it is still open what to build, uks talks it through with you, round by round. If you have named it already, one round is usually enough:
 
 1. It starts with something from today: "there is a thing lately where ...", with the source.
 2. It puts three to five alternatives next to each other, with what is good about each and where it usually fails.

@@ -8,6 +8,7 @@
 
 Their words or numbers, not yours. "You decide" and "none fits" are answers too: write what you took. With a number, write what it stood for. **While a line is empty, nothing gets built.** Go back to that stop.
 
+- The direction (which of the ideas of `uks:idea`):
 - 1. Their life:
 - 2. The level (closest example, never, what they give and which tool, how far):
 - 3. The pick (which of the three first screens, which skills and connected services):

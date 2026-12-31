@@ -38,8 +38,8 @@ For every task, first see which field it belongs to: mobile games, payments, dat
 |---|---|---|---|
 | Small work | a fix, a bug or a feature where the behaviour is clear and about 3 files change | you build it → reviewer + (guard) | 1 to 2 |
 | Bug | something is broken, and one reading does not show why, or the fix is bigger than small work | (debugger) → maker → reviewer + (tester) | 2 to 4 |
-| New feature | everything else: a new screen or page, open questions about what it should be, or many files | (scout) + (idea) → the four stops with the user → (plan-checker) → you build it, or (maker) per piece → reviewer + (tester) + (guard) | 2 to 8 |
-| Thorough | a new feature that you judged to need careful work (step 2.5 of `new-feature.md`), or the user said "thorough" or "꼼꼼히" | scout 2 + idea → the four stops with the user → plan-checker → you build it, or maker per piece → reviewer + tester + guard | 7 to 10 |
+| New feature | everything else: something new, a new screen or page, something that is there made better, or many files | idea + (scout) → the user picks a direction → the four stops → (plan-checker) → you build it, or (maker) per piece → reviewer + (tester) + (guard) | 2 to 8 |
+| Thorough | a new feature that you judged to need careful work (step 2.5 of `new-feature.md`), or the user said "thorough" or "꼼꼼히" | idea + scout 2 → the user picks a direction → the four stops → plan-checker → you build it, or maker per piece → reviewer + tester + guard | 7 to 10 |
 
 The counts assume nothing needs fixing. If small work turns out bigger than you thought, say so and switch.
 
@@ -47,10 +47,11 @@ The counts assume nothing needs fixing. If small work turns out bigger than you 
 
 **`reviewer` always runs, with one exception:** a page that only shows things and handles no money, logins or saved data needs one checker, not two. Take `tester` and give it the paths of the screenshots you took and of the file the facts come from. It looks at those pictures. Only if there is no way to get a picture at all, take `reviewer`.
 
+**`idea` comes first in every new feature, also when the user has named the thing.** A name says what it is, not which way it should go, and the first way that comes to mind is the one everybody builds. How a screen should look is not its part: you work that out with part 1 of `ai-look.md` and a design skill.
+
 **Call the ones in brackets when they earn their cost:**
 
 - `scout`: something new for people to use is being planned (an app, a page, a service, a game), something else has to be looked up on the web, or the related code is more than about 10 files. Otherwise read the files yourself, all in one go.
-- `idea`: it is still open what it should be, such as a new product, a name or a way to solve something. Not when the user has said what goes into it. How a screen should look is for you to work out with part 1 of `ai-look.md` and a design skill.
 - `maker`: there are 2 or more pieces. That is also so when the user said "thorough" in their own words.
 - `plan-checker`: there are 2 or more pieces, people will come back to it day after day (an app with saved data), or a mistake would cost someone money or health, let the wrong person in, or destroy data that cannot be brought back. Whether one person uses it or a hundred makes no difference. Small work, a single page and a draft do not need it.
 - `debugger`: the cause is not clear after you have read the related files once. If you can already point to the line and one run confirms it, go on without it.
