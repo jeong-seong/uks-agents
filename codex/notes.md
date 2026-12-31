@@ -23,7 +23,7 @@ The files in `skills/` and `agents/` were written for Claude Code. Everything in
 - **Only the last message stays open.** What you send while working folds away when the turn ends. So the last one holds everything the user needs, complete: all the ideas with your recommendation, the skills that fit, the summary, the question, the report. Write it once, there. While you work, send no more than one short line about what you are doing.
 - **Leave out the question about new versions of uks** at the end of a report. It is about a setting of Claude Code.
 - **The survey is written in the chat,** one round per message: questions numbered 1 to 4, answers a to d, each on its own line, and the line that "1b 2a,d 3c" is enough.
-- **Look for the line about skills before you send** the message with the three first screens, or without those the summary. The user should read there which installed skill you will use and what this thing gets out of it, and what `scout` found beyond that, with its address. Mentioning a skill while you work does not count.
+- **Look for the block about skills before you send** the message with the three first screens, or without those the summary. Mentioning a skill while you work does not count.
 
 ## Calling agents
 
@@ -47,6 +47,7 @@ Official means something else here. **Use OpenAI's own skills, not Claude's plug
 - To install: OpenAI's plugins, https://github.com/openai/plugins. `codex plugin list -m openai-curated` shows them, and the user installs one with `codex plugin add NAME@openai-curated`. Look at what the skills inside do before you recommend one, and name it only if it would clearly help with this job. The older list `openai/skills` is no longer looked after. Do not recommend from it.
 - Pictures you make yourself here, with `imagegen`. That is the first thing to think of where `studio.md` speaks of ways to get pictures: characters, backgrounds, textures, icons and illustrations, in one style. Save each under its final name in the project, and look at it before you order the next. Do not start another Codex from within Codex.
 - Use one where it fits a step: `imagegen` for pictures, `build-web-apps` for a screen when the user has no design skill of their own, `game-studio` for a game in the browser, `codex-security` when `guard` found something that needs a closer look. If it is not installed, do the step without it.
+- `skills.mjs` and `install-skill.mjs` in `skills/make/scripts/` work here too, the second with `--codex`. They ask skills.sh and GitHub, so run them outside the sandbox, as described below for the browser. `talk.mjs` and its hook do not: after a shortening, read the end of the decision file yourself.
 - When `scout` is asked to recommend skills, put this in its message: "Look at the skills in the Codex folders and in `openai/plugins` first, then on skills.sh and GitHub for skills that work in Codex. Leave out Claude plugins."
 
 ## Looking at a screen
@@ -55,4 +56,4 @@ Use `skills/make/scripts/tap.mjs`. It drives an installed Chrome or Edge, taps, 
 
 **Every run is one more question for the user, so make few.** Put everything you want to press, check and take pictures of into one steps file. Two runs are normal: one after building, one by `tester`. After fixes, one more that covers all of them together. Tell `tester` the same: one run, one file. Do not suggest a rule that allows it for good. The steps are code, and the user should see each run.
 
-If the user says no or nobody can answer, do not look for a way around it and do not build a tool of your own. Write under "Not checked" that the screen was not seen, and go on. Without Node 22, use `tap.ps1` or `tap.sh` as `app-check.md` says. Without a browser, use a browser tool or Playwright if the project has it. `agent-browser`, if the user has it, works here too, for the same parts as in `app-check.md`. If nothing works, say under "Not checked" that the screen was not seen.
+If the user says no or nobody can answer, do not look for a way around it and do not build a tool of your own. Write under "Not checked" that the screen was not seen, and go on. Without Node 22, use `tap.ps1` or `tap.sh` as `app-check.md` says. Without a browser, use a browser tool or Playwright if the project has it. `agent-browser`, if the user has it, works here too, for the same parts as in `app-check.md`.

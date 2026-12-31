@@ -24,7 +24,7 @@ Work out what they want to have in the end, and start on it in this same turn. D
 - **Something broken gets repaired.** Only when they say that they just want to know the cause, it stays as it is.
 - **A question gets an answer and changes nothing.** What you can answer after a look at one or two files, answer yourself, without an agent.
 - **Two things at once:** do them one after the other, in the order in which one needs the other.
-- **Nothing written after the command:** see whether `docs/plans/` holds a plan that is not finished, and read "Where it stands" in it. Then ask in one line what they would like, offer to go on with that plan if there is one, give two or three examples that fit this folder, and stop.
+- **Nothing written after the command:** see whether `docs/plans/` holds a plan that is not finished, and read "Where it stands" in it and the end of its decision file. Then ask in one line what they would like, offer to go on with that plan if there is one, give two or three examples that fit this folder, and stop.
 
 In a file you were sent to read, `${CLAUDE_SKILL_DIR}` is the folder of that file, and `$ARGUMENTS` is what they want.
 

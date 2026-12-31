@@ -17,7 +17,7 @@ The goal: **people see at a glance whose it is and what it is about, and it look
 8. **Set text so that it breaks well.** Keep one word or syllable from falling alone onto the next line, in headings most of all (`text-wrap: balance`). Korean breaks between words (`word-break: keep-all`), is never slanted, and needs a typeface made for it. Its headings look best at weight 600 to 700 with letter spacing between 0 and -0.02em. Use at most three weights and about five sizes on a page. Body text is at least 16px on a phone, and small print at least 14px on a wide screen.
 9. **Look at it, then improve it.** Open the finished screen, wide and at phone size. On the phone, without scrolling: can a visitor read the price, the times and the way to get in touch? Then go through this list: large empty corners on the wide screen (a heading alone in the left column is the usual one), columns whose first lines do not start at the same height, things that do not line up, pictures cut off at the edge by accident, objects seen from different angles in one picture, something covering a number or a letter, small text that is hard to read. Then ask what a good designer would still change, and do that at least once.
 
-If a design skill is installed, use it as well. Where it disagrees with this file, the design skill wins, except on facts.
+Use the design skill that was picked for this work as well. Where it disagrees with this file, the skill wins, except on facts.
 
 ## 2. Checking it
 

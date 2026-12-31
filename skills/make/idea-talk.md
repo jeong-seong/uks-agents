@@ -4,7 +4,7 @@ People rarely know what they want until they see something to react to. So this 
 
 ## Before the first round
 
-You need raw material: what is current, and ideas in different directions. If you already have it from `uks:scout` and `uks:idea` in this conversation, use it. If not, call `uks:idea` once with the task and what you know. It looks up what is current and what people say about today's products by itself. Do not paste its answer. Pick from it and tell it in your own words.
+You need raw material: what is current, and ideas in different directions. If you already have it from `uks:scout` and `uks:idea` in this conversation, use it. If not, call `uks:idea` once with the task and what you know. Do not paste its answer. Pick from it and tell it in your own words.
 
 ## One round
 

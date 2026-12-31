@@ -208,6 +208,10 @@ Once it is settled what gets built, uks recommends one to five skills that suit 
 
 The recommendation stands in a block of its own. Each skill has one line: the part it is for, what your thing gets out of it, and why this one and not the other one that was compared. You take them as they are, fewer or none. If nothing fits, it says so.
 
+To compare, it opens three or four of them. If a job has no photos and needs drawn pictures, a skill that forbids drawn pictures drops out, however well known it is.
+
+**If you pick one that is not installed,** uks can install it for you. First it saves nothing and shows how many files there are, whether programs are among them, the results of the security checks and the passages worth reading. After your yes it fetches exactly the version it showed. It goes into this project, or into all of yours if you say so. A skill of the same name that is already there is never overwritten. You can also say "take that skill out", "bring it back" or "is there a newer version?".
+
 You decide what to use, and you do the installing. The builder then reads the skill you picked and follows it.
 
 **Connected services (MCP) are looked at too.** If a design file, a table or a database you have connected holds something this work needs, it stands in the same block. uks first says what it would read there. Writing, sending or publishing there is asked each time. Tried once with a shop's menu: it asked by name what it might read, read only what was allowed and wrote nothing there.
@@ -369,13 +373,16 @@ Changes that touch login, permissions, payment, passwords or keys get an extra `
 
 ## What it runs, sends and keeps
 
-uks is text that Claude or Codex reads, plus a few small scripts you can read in [`skills/make/scripts`](../skills/make/scripts). It has no server, no account, no hooks and no MCP server, and its author receives nothing from you.
+uks is text that Claude or Codex reads, plus a few small scripts you can read in [`skills/make/scripts`](../skills/make/scripts). It has no server, no account and no MCP server, and its author receives nothing from you. One hook runs by itself, see `talk` below.
 
 **Runs**
 - Your project's own commands, such as its tests, with the permissions you have set.
 - `tap`, to press through what was built. It starts a separate, empty Chrome or Edge without a window, opens a file or an address on this computer in it, and deletes that browser's folder at the end. Your own browser and its sign-ins are not touched.
 - `tap` without Node, only after you say yes, because that browser runs with the protections between pages switched off. The same goes for running it without the browser's sandbox, and for letting Windows run the script that one time.
 - `show`, to put the first screens next to each other in your browser. Only this computer can open that page, and it stops working when you have picked, or after a while if you do not.
+
+- `skills` and `install-skill`: find and compare skills, and save the files of one you said yes to. No program inside a skill is run.
+- `talk`: takes what you wrote and the final answers out of this conversation and saves them as a file. Right after a long conversation was shortened, a hook runs it once by itself and shows Claude again what you said and decided since the last time, only in projects with a decision file. It adds about 9,000 characters at most. Claude Code only.
 
 **Sends**
 - What you type and the files that are read go to Claude or Codex, as with everything you do there.
@@ -386,8 +393,11 @@ uks is text that Claude or Codex reads, plus a few small scripts you can read in
 
 **Keeps**
 - In your project: what was built and the plan, in `docs/plans/`. Your answers to the questions stand in the plan. If the craft of a field was researched, one page in `docs/notes/`. For a text, a file with the outline and the facts it looked up, next to your material.
+- Next to the plan, a decision file (`-decisions.md`): one line for each thing that was decided or mended, and when. If a long conversation gets shortened, uks goes on from there.
+- `docs/talk/`: one file for each conversation. It is only copied out of the record Claude Code keeps, so it costs no tokens. Git leaves the folder out, and what looks like a key or password is blanked, but do not rely on that. Each time three earlier conversations have piled up, uks asks whether they can be deleted.
+- Skills you had it install, in `.claude/skills/`. One that was taken out or replaced is not deleted but kept next to it in `skills-before`.
 - In the temporary folder of your computer: first screens, pictures and copies made for a review. uks does not send them anywhere. They stay until you or your computer clear that folder.
-- uks keeps no profile of you and remembers nothing between sessions.
+- uks keeps no profile of you. In the next conversation it knows only what stands in this project.
 
 ## Good to know
 

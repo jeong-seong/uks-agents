@@ -9,5 +9,13 @@
   "homepage": "https://github.com/jeong-seong/uks-agents",
   "repository": "https://github.com/jeong-seong/uks-agents",
   "license": "MIT",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [{ "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/skills/make/scripts/talk.mjs", "--after"], "timeout": 30 }]
+      }
+    ]
+  },
   "keywords": ["subagents", "workflow", "planning", "code-review", "testing", "korean"]
 }

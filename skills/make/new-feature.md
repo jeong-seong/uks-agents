@@ -10,11 +10,17 @@ If `scout` is not needed, read the related files yourself and go on. If it is, c
 
 **If it is still open what to build, call `uks:idea` alone.** The user is waiting for the first answer, and `idea` finds out by itself what is current in the field and what people say about the products they use today. Call `scout` in the same message only for facts the plan will rest on, at most 2, such as a law, a price or a limit of a service. Tell it that `idea` covers the trends and the reviews and that a short answer is enough.
 
-**Skills are looked up once, when it is settled what gets built.** Go through the parts of this job one after the other: the look, motion, how it feels on a phone, charts, wording, the tools and services it is built with, and checking it. For each part that this job really has, note the best skill from the list available now, **and the connected service (MCP) that holds or makes what this part needs,** such as their design file, table or database. If several skills could do the same part, open their `SKILL.md` files in one go and take the one that says the most useful and concrete things for this very job, not the famous one. A part that needs nothing special gets no skill. One skill in all is fine, and five are the most. Write "none" in the plan only after you have looked. Then give `scout` the names of the installed ones that fit and have it check whether the official plugin list or GitHub has a better or more recent one. If it was settled from the start, that goes into the call for research. If it was open, call `scout` for this alone after the pick, in the message in which you write the three first screens. Without screens, call it right before the summary.
+**Skills are looked up once, when it is settled what gets built, and before anything is drawn.** Go through the parts of this job one after the other: the look, motion, how it feels on a phone, charts, wording, the tools and services it is built with, and checking it. For each part that this job really has, note the best skill, **and the connected service (MCP) that holds or makes what this part needs,** such as their design file, table or database. Your own list hides many skills and knows none outside, so look with the script:
+
+- `node "${CLAUDE_SKILL_DIR}/scripts/skills.mjs" <words for the kind of work>`, such as `website design` or `game sound`, shows what fits, installed or not. Never a name or project text: the words go to skills.sh.
+- The same with `--open <three or four names> --for <words>` shows what each really says. **The words are what this job turns on,** such as `illustrat photo drawn` when there are no photos: a skill that forbids exactly that drops out, however good it is. **Do this for the part that decides most, usually the look, also when you know one of them well,** and with one that is not installed if any fits. Without Node, open the `SKILL.md` files and give `scout` the search outside.
+- Take the one that says the most useful and concrete things for this very job, not the famous one. If two are equal, take the installed one. Fill in "Skills compared" in the plan.
+
+A part that needs nothing special gets no skill.
 
 **A page that needs a real browser.** If `scout` or `idea` names one, and what stands there could change what gets built, and you have browser tools, ask the user in one line, together with your next question: which page, what you hope to find there, and that it would open in their own browser, where they are signed in. After a yes, open that one page, read it, and touch nothing else on it. Do not sign in anywhere, and do not use this for sites that refuse automatic reading, such as Reddit. Without a yes, go on without the page.
 
-**Once it is settled what gets built, start the plan file with nothing but the four lines of "What the user answered", still empty,** and fill in each one when its answer comes. The rest waits for the decisions, or it gets written twice. Only for "thorough", save the research right away.
+**Once it is settled what gets built, start the plan file with nothing but the four lines of "What the user answered" and the line "Skills compared", still empty,** and fill in each one when its time comes. **Start the decision file of the template in the same message.** The rest waits for the decisions, or it gets written twice. Only for "thorough", save the research right away.
 
 ## 2. Discussing ideas and deciding
 
@@ -37,15 +43,16 @@ If `scout` is not needed, read the related files yourself and go on. If it is, c
 3. **Show the user once which skills fit, and let them choose:** in the message with the three first screens (point 7), or without those in the summary (point 8). The talk about ideas is about the idea alone. They stand in a block of their own, the last thing before the questions, never inside another paragraph:
 
    > **Skills for this work**
-   > `name`, installed: the part it is for, what this thing gets out of it, and why this one and not `the other one you opened`
+   > `name`, installed (recommended): the part it is for and what this thing gets out of it
+   > `the next one you opened`, installed: what it would do better here, and why it comes second
+   > `owner/repo/skill`, not installed (only if one is worth it): what it does that the others do not, installs, stars, last change
    > `service`, connected (only if one fits): what you would read or make there for this work
    >
-   > Go with this (recommended), fewer, or none?
+   > Go with the first (recommended), another one, or none?
 
-   - One to five, a line each, the leading one first, each for a part of the work of its own, such as the look, the motion, the wording or the testing, and only those this thing clearly gains from. One is fine. If none fits, the block says so in one line and asks nothing.
-   - The question stands next to the one this message asks anyway. With a tool that shows answers to press, put both into one call. If they do not answer it, go with your choice of skills. **A connected service is read only after a yes to that service.** No answer, "you decide" and "go on without questions" are not that yes. What they agree to goes into the plan under "Skills to use".
-   - Found on GitHub, and better than the installed ones or good at something they leave out, such as how a game feels: say what it does that the installed ones do not, and show the address, installs, stars, last update and any security warning. The user decides and installs it, because it contains instructions written by someone else. Do not wait for that. Go on with what is there. Once the user says it is installed, find its `SKILL.md`, read it, and use it from then on like the others: into the plan, and to every agent whose work it is about.
-   - If you looked on GitHub, say in half a sentence what came of it, also when the installed ones are the best. What `scout` found and you leave out, the user never gets to choose.
+   - The ones you compared first, so that there is a real choice. Then up to four more, a line each, for other parts, and only those this thing clearly gains from. If none fits, the block says so in one line and asks nothing.
+   - The question stands next to the one this message asks anyway. With a tool that shows answers to press, put both into one call. If they do not answer it, go with your choice of skills. **A connected service is read only after a yes to that service.** No answer, "you decide" and "go on without questions" are not that yes.
+   - **One that is not installed:** when they pick it, `node "${CLAUDE_SKILL_DIR}/scripts/install-skill.mjs" owner/repo/skill` shows what would come in and saves nothing. Read the passages it names, say in plain words what stands out and where it would go, and ask. **Only a yes after that lets you run it with `--yes`,** because it holds instructions written by someone else. Without a yes, go on with what is there. If none was worth showing, say so in half a sentence.
 4. **Stops 1 and 2 are a survey, once the idea is picked.** An idea says what the thing is. It does not say what happens around it every week, and that is where such things fail later. Read "The survey" in `idea-talk.md` and work by it. It comes before any screen or summary, also when the idea sounds clear to you. It is there to fill the ten lines of the brief: a question that fills none of them is left out.
    **Between the stops you decide,** such as wording, layout and small behaviour, and write it in the plan under "Decided without asking". The user reacts to it in step 5.
 5. **Decide yourself how much checking the work gets, and do not ask.** Someone who wants a thing built cannot know this, and the question only stops them. What they said goes first, such as "just a draft", "quickly" or "꼼꼼히".
@@ -117,7 +124,7 @@ Before the checks, show the user what was built, because people can say what the
 - List what you "decided without asking" in 2 to 5 short lines, in plain words.
 - Hold it next to "The bar" yourself first, and say honestly where it does not reach it yet.
 - Ask one question: what bothers them, or what should be different? If one decision matters most, ask about that one and say what you would do.
-- Make the changes the user wants, or pass them to `maker` if it built that piece, and show it again. What they liked and turned down goes under "Taste" in the brief. Go on when the user is happy. These changes do not count as rounds of fixes.
+- Make the changes the user wants, or pass them to `maker` if it built that piece, and show it again. Go on when the user is happy. These changes do not count as rounds of fixes.
 - Skip the question if nothing was decided without asking and there is nothing to see. If the user said to go on without questions, do not stop here. Put the list in the final report.
 
 ## 6. Check
