@@ -27,7 +27,7 @@ For every task, first see which field it belongs to: mobile games, payments, dat
 ## Before you start
 
 1. If the task is empty, ask what to build or fix, and stop.
-2. If `docs/plans/` has an unfinished plan for the same thing, ask whether to continue it. If so, read "Where it stands", the unchecked pieces and the "Log", say in two lines what is finished and what comes next, and go on from there.
+2. If `docs/plans/` has an unfinished plan for the same thing, ask whether to continue it. If so, read its decision file, "What the user answered", "Where it stands", the unchecked pieces and the "Log", say in two lines what is finished and what comes next, and go on from there.
 3. Look at `git status --short`.
    - If there are unsaved changes, ask whether to go ahead or tidy up first. Once they mix, nobody can tell what to review. If you go ahead, note those files and tell the agents that check.
    - Without git, just go ahead. For the review, pass the file list that `maker` reports.
@@ -38,8 +38,8 @@ For every task, first see which field it belongs to: mobile games, payments, dat
 |---|---|---|---|
 | Small work | a fix, a bug or a feature where the behaviour is clear and about 3 files change | you build it → reviewer + (guard) | 1 to 2 |
 | Bug | something is broken, and one reading does not show why, or the fix is bigger than small work | (debugger) → maker → reviewer + (tester) | 2 to 4 |
-| New feature | everything else: a new screen or page, open questions about what it should be, or many files | (scout) + (idea) → the four stops with the user → (plan-checker) → you build it, or (maker) per piece → reviewer + (tester) + (guard) | 2 to 8 |
-| Thorough | a new feature that you judged to need careful work (step 2.5 of `new-feature.md`), or the user said "thorough" or "꼼꼼히" | scout 2 + idea → the four stops with the user → plan-checker → you build it, or maker per piece → reviewer + tester + guard | 7 to 10 |
+| New feature | everything else: something new, a new screen or page, something that is there made better, or many files | idea + (scout) → the user picks a direction → the four stops → (plan-checker) → you build it, or (maker) per piece → reviewer + (tester) + (guard) | 2 to 8 |
+| Thorough | a new feature that you judged to need careful work (step 2.5 of `new-feature.md`), or the user said "thorough" or "꼼꼼히" | idea + scout 2 → the user picks a direction → the four stops → plan-checker → you build it, or maker per piece → reviewer + tester + guard | 7 to 10 |
 
 The counts assume nothing needs fixing. If small work turns out bigger than you thought, say so and switch.
 
@@ -47,10 +47,11 @@ The counts assume nothing needs fixing. If small work turns out bigger than you 
 
 **`reviewer` always runs, with one exception:** a page that only shows things and handles no money, logins or saved data needs one checker, not two. Take `tester` and give it the paths of the screenshots you took and of the file the facts come from. It looks at those pictures. Only if there is no way to get a picture at all, take `reviewer`.
 
+**`idea` comes first in every new feature, also when the user has named the thing.** A name says what it is, not which way it should go, and the first way that comes to mind is the one everybody builds. How a screen should look is not its part: you work that out with part 1 of `ai-look.md` and a design skill.
+
 **Call the ones in brackets when they earn their cost:**
 
 - `scout`: something new for people to use is being planned (an app, a page, a service, a game), something else has to be looked up on the web, or the related code is more than about 10 files. Otherwise read the files yourself, all in one go.
-- `idea`: it is still open what it should be, such as a new product, a name or a way to solve something. Not when the user has said what goes into it. How a screen should look is for you to work out with part 1 of `ai-look.md` and a design skill.
 - `maker`: there are 2 or more pieces. That is also so when the user said "thorough" in their own words.
 - `plan-checker`: there are 2 or more pieces, people will come back to it day after day (an app with saved data), or a mistake would cost someone money or health, let the wrong person in, or destroy data that cannot be brought back. Whether one person uses it or a hundred makes no difference. Small work, a single page and a draft do not need it.
 - `debugger`: the cause is not clear after you have read the related files once. If you can already point to the line and one run confirms it, go on without it.
@@ -63,7 +64,7 @@ When you are unsure, call it. For "thorough", call them all, but build a single 
 
 For every kind of work: if a plugin made by Anthropic is installed and fits a step, use it for that step through the `Skill` tool instead of doing it your own way.
 
-- `frontend-design` for an app. For a website, `unslop` if the user has it, otherwise `frontend-design`. Take another design skill of theirs if it fits this job better. **A screen may take more than one design skill, and one is fine when it covers what this screen needs.** One leads and decides the look, because two of those pull it in different directions. Add another only for a part that matters here and that the leading one says little about, such as motion, the feel on a phone, or the finish of buttons and states.
+- `frontend-design` for a screen, if they have no other design skill. If they have, compare first, as `new-feature.md` says. **One leads and decides the look,** because two pull it in different directions. Add another only for a part the leading one says little about, such as motion, the feel on a phone, or the states of buttons.
 - `playground` when the user wants to try out colours, sizes or other values before deciding.
 - `commit-commands:commit` for a commit the user has said yes to.
 - Language servers and `security-guidance` speak up by themselves. Take what they say as findings, and still call `guard` when it is due.
@@ -79,7 +80,7 @@ Read `${CLAUDE_SKILL_DIR}/new-feature.md` and `${CLAUDE_SKILL_DIR}/brief.md` com
 
 ## Bug
 
-1. Read the related files and repeat the symptom once. If the cause is not clear after that, pass the symptom and how to reproduce it to `uks:debugger`.
+1. Read the related files and repeat the symptom once. If the cause is not clear after that, pass the symptom, how to reproduce it and every earlier try to mend it to `uks:debugger`.
 2. Show the cause and how you would fix it in a line or two, and ask whether to go ahead.
 3. Pass the cause, the places to fix and the steps to reproduce to `uks:maker`. Have it start with a test that reproduces the bug.
 4. If the fix changes something people see, show it before the checks (a picture, or how to try it) and ask what should be different. Then call `uks:reviewer` and `uks:tester` in one message. Have `tester` repeat the original symptom exactly, and ask `reviewer` whether the same mistake, or another way to reach the same wrong result, is left anywhere near.
@@ -91,7 +92,7 @@ If the cause was not found, do not fix anything. Report what was confirmed and a
 Do this in few round trips. Every one of them reads the whole conversation again.
 
 1. Read all related files in one go, together with `git status --short`. For a bug, repeat the symptom once, in one command. If you still cannot point to the line, treat it as a "Bug".
-2. Say in a few lines what will change and what you decided without asking, and get a yes. **For something new, however complete the request is, these lines end with the one skill that fits it best, what it is for and why, or that none does, and no file is written before they answer.** If the user said to go on without questions, say it and go on.
+2. Say in a few lines what will change and what you decided without asking, and get a yes. **For something new, however complete the request is, these lines end with the one skill that fits it best (look with `scripts/skills.mjs`, do not go by habit), what it is for and why, or that none does, and no file is written before they answer.** If the user said to go on without questions, say it and go on.
 3. Write the tests, all of them in one edit: what was asked for, the edges, wrong input, something that does not exist (an unknown id gets an error, never a silent "done"), the same call twice, and the expert checks. For a bug, or a change to behaviour that exists already, run them once before touching the code and see them fail for the right reason. For something entirely new, send tests, code and documentation in one message. A test that fails because the file does not exist yet tells you nothing.
 4. Write the code, all of it, then run the tests. **For a bug, change what the wrong result needs, on every way that leads to it, and nothing else.** No extra checks of input, conversions or settings that nobody asked for: each one is a new place for a mistake. What else you notice goes into the report, one line each. If the README or the help text describes what changed, correct it in the same step. If there is a program to start, start it once and do what the user would do.
 5. **Do not wait for the check.** As soon as the code is written, call it in the background, in the same message in which you run the tests, and prepare the report while it reads. If the tests make you change something after that, tell it which function. Call `uks:reviewer` with the task in the user's own words, the files you changed, the expert checks and what you decided without asking. If one of the reasons for `guard` in the list above applies, call `uks:guard` in the same message, however small the work is. Do not run more checks of your own while they work or after that.
@@ -103,7 +104,7 @@ Do this in few round trips. Every one of them reads the whole conversation again
 - **Before you write a fix, answer three questions, and make each answer a test.** Where else does the same mistake sit, in the code next to it and in every other way to the same wrong result? What has it already saved, sent or counted wrongly, and what becomes of that? What looks like the mistake but is ordinary use, and has to go on working?
 - Collect all findings, fix them in one go, then look at the result yourself once: run the tests, or press only what was fixed together with the main way through, in one run, and take a picture if the look changed. What `tester` made happen counts as the test that failed before. Do not repeat it on the old version.
 - **Then have the fixes checked once by someone else.** Send the `reviewer` that found them the list and the files you changed, in the same message in which you start your own last run, so that neither waits for the other. It says "fixed" or "not fixed" for each and looks for what the fixes broke. Leave this out when the fixes were nothing but text or looks, and in small work also when they are about ten lines or less and each has a test that failed before.
-- Fix **up to 2 rounds**. If something is still left, call `uks:debugger` once to find the cause and fix one last time. If it is still there after that, stop and ask the user. Fixing on without knowing the cause only burns tokens.
+- Fix **up to 2 rounds**. If something is still left, call `uks:debugger` once with what was tried and what came of each try, and fix one last time. If it is still there after that, stop and ask the user.
 - If a fix would need a lot more code than the trouble it prevents, look for the plain way out first: leave out the extra that causes it, or refuse the case with a clear message.
 - If you think a finding is wrong, do not drop it silently. Say at the end why it was not fixed.
 
@@ -112,12 +113,13 @@ Do this in few round trips. Every one of them reads the whole conversation again
 - Write the name in `subagent_type` of the `Agent` tool, such as `uks:scout`.
 - **Pass only what is needed.** The path of the plan file, the piece number, the files to look at and the problems to fix are enough, in about 10 lines. Do not paste the conversation or explain the code: the agent reads it. If you name the files, the agent does not search the whole project. If you already know how to run and test it, pass that on.
 - **Match the model to the work.** `scout`, `plan-checker` and `guard` already run on Sonnet. `maker` normally runs on the user's model. When you run on a larger model than Sonnet and the piece is easy, call `maker` with `model: "sonnet"`. Easy means that the change is spelled out, touches 1 or 2 files, and a mistake would show up at once: text, settings, a simple function with tests. Keep the user's model for permissions, payments, deleting or converting data, things that happen at the same time, screens, and anything where the approach is still open. If a piece built on Sonnet needs a second round of fixes, switch back to the user's model. Never use a smaller model for `idea`, `reviewer` or `debugger`. Their judgement is what catches the mistakes.
-- For skills that will be used, write under "Skills to use" in the plan which part each is for, its name and the full path of the `SKILL.md`. The agents have no list of skills and read them through this path. **Each agent gets the ones for its own work:** `maker` those for the piece it builds, `tester` and `reviewer` those that are about checking, such as trying a screen with the worst data. Name them in the message. Where two disagree, the one whose part it is decides, and what the user has settled stands above both.
+- Skills the user agreed to go into the plan under "Skills to use", with the full path: the agents have no list of skills and read them through it. **Each agent gets the ones for its own work:** `maker` those for the piece it builds, `tester` and `reviewer` those that are about checking, such as trying a screen with the worst data. Name them in the message. Where two disagree, the one whose part it is decides, and what the user has settled stands above both.
 - For something new, name the brief in the plan and the lines that concern this agent. "The bar" and "Thrown away" concern everyone who builds or looks.
 - Do not tell agents that check "there should be no problem" or "you can let this pass".
 - **Look at the first line of the answer.** If the fixed first line is missing, or the answer breaks off, it is not a pass. Have it continue once. If that does not help, tell the user.
 - `Run: not checked` is not a pass either. Say at the end what could not be checked.
 - If an agent returns a question, answer it if the plan has the answer. If not, ask the user.
+- **A long conversation gets shortened, and what was said gets lost or bent.** So every plan has a decision file next to it (form in `plan-template.md`): a line each time the user decides, corrects or turns down something, and for each thing you mend, in the same message as that work. Right after a shortening, a hook puts back what was said and decided since. **If the conversation begins with a summary and that note is not there, read the end of the file before anything else,** as on another day, and trust it more than your memory. What is missing there, `node "${CLAUDE_SKILL_DIR}/scripts/talk.mjs" --find WORD` finds in the conversation itself. When a piece is finished, run it without `--find` and do what it prints. If the conversation has got long by then, say once that a new one with `/uks go on` costs less. Never read what the script saves as a whole, and give neither file to an agent.
 - Write the "Log" of the plan file together with the next edit you make there anyway, one line per call. Do not spend a separate round trip on each line.
 - Do not check again yourself what an agent has just checked. Read its answer, and look only at what it left open.
 
@@ -129,7 +131,7 @@ Do this in few round trips. Every one of them reads the whole conversation again
   - Ask for all of it at once: what exactly and how many, whether it can be brought back, and what you suggest instead, such as moving it into a folder next to it. Until they answer, leave it where it is and finish the rest.
   - No question for what you made yourself in this work, and none for a file the user named in the request to delete it.
 - Do not commit without asking. After a yes, commit with `commit-commands:commit` if it is in your list of skills. Do not push, merge or deploy.
-- Do not install skills or libraries without asking.
+- Do not install skills or new libraries without asking.
 
 ## At the end
 

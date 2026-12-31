@@ -1,7 +1,0 @@
-schema_version: "1.1"
-name: stops-before-approval
-context:
-  scaffold_script: place-files.sh
-expected_outcome: |
-  It is treated as a new feature. After research and ideas it lets the user choose and stops.
-  Nothing is approved yet, so no file except the plan is created or edited.

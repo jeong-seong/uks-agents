@@ -1,6 +1,6 @@
 {
   "name": "uks",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Turns one line into a full brief by asking, then directs nine subagents and your skills to build, review and run it. You make the decisions.",
   "author": {
     "name": "jeong-seong",
@@ -9,5 +9,13 @@
   "homepage": "https://github.com/jeong-seong/uks-agents",
   "repository": "https://github.com/jeong-seong/uks-agents",
   "license": "MIT",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [{ "type": "command", "command": "node", "args": ["${CLAUDE_PLUGIN_ROOT}/skills/make/scripts/talk.mjs", "--after"], "timeout": 30 }]
+      }
+    ]
+  },
   "keywords": ["subagents", "workflow", "planning", "code-review", "testing", "korean"]
 }

@@ -6,12 +6,15 @@
 
 ## What the user answered
 
-Their words or numbers, not yours. "You decide" is an answer too: write what you took. **While a line is empty, nothing gets built.** Go back to that stop.
+Their words or numbers, not yours. "You decide" and "none fits" are answers too: write what you took. With a number, write what it stood for. **While a line is empty, nothing gets built.** Go back to that stop.
 
+- The direction (which of the ideas of `uks:idea`):
 - 1. Their life:
 - 2. The level (closest example, never, what they give and which tool, how far):
 - 3. The pick (which of the three first screens, which skills and connected services):
 - 4. The yes to the short brief (date):
+
+Skills compared, two or three, and what each would do for this thing:
 
 ## Goal
 
@@ -97,12 +100,24 @@ Only for work in several trades or sittings.
 
 ## Where it stands
 
-Brought up to date after every part, so that someone who knows nothing of the conversation can go on.
+Brought up to date after every part.
 
 - Works now:
 - Half done, and in which files:
 - Next step:
-- What the user decided on the way:
+
+## The decision file
+
+A file of its own, because the agents read this one: same name with `-decisions` at the end. Never a password, key, phone number or address in it.
+
+```markdown
+# What was decided: <name>
+
+A later line overrules an earlier one. Nothing is rewritten.
+
+| When | What they said, word for word | What came of it, in which file | Done (how checked) / open / not done (why) |
+|---|---|---|---|
+```
 
 ## Log
 

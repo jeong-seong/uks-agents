@@ -1,10 +1,10 @@
 # Talking ideas through
 
-People rarely know what they want until they see something to react to. So this is a conversation, not a report. Each round puts something on the table, the user reacts, and the next round is built on that reaction. It goes on until the user has picked.
+People rarely know what they want until they see something to react to. So this is a conversation, not a report: you talk as a specialist in the field, the user reacts, and the next round is built on that, until they have picked.
 
 ## Before the first round
 
-You need raw material: what is current, and ideas in different directions. If you already have it from `uks:scout` and `uks:idea` in this conversation, use it. If not, call `uks:idea` once with the task and what you know. It looks up what is current and what people say about today's products by itself. Do not paste its answer. Pick from it and tell it in your own words.
+You need raw material: what is current, and ideas in different directions. If you already have it from `uks:scout` and `uks:idea` in this conversation, use it. If not, call `uks:idea` once with the task and what you know. Do not paste its answer. Pick from it and tell it in your own words.
 
 ## One round
 
@@ -49,7 +49,7 @@ Once an idea is picked, ask with a survey. **Stop 1 is about their life:** the f
 - **your guesses:** things that often happen around such a thing and that nobody lists, to tick as many as are true. For house plants: somebody else waters while I am away, a few of them belong to my mother, I buy the soil in two shops, the labels are too small for me to read. Take them from different corners: another person who does part of it, somebody it belongs to, the same thing kept in two places, several things handled as one, a day of the week that is different, something that only comes every few months, eyes, hands and noise while they use it. What they tick goes into the thing. What they did not tick stays out.
 - what is hard to change later and still open: money, who may see it, what is kept about people. Your recommendation comes first
 
-**The round about the level: how good, and with what.** `brief.md` has its four questions. Add a question here if an answer before opened something big.
+**The round about the level: how good, and with what.** `brief.md` has its four questions. If an answer before opened something big, ask that instead of the one that matters least.
 
 Before each round after the first, say in one line how many are left, so that nobody wonders when it ends. In the rounds about their life, three questions that count beat four with a filler.
 
@@ -57,6 +57,7 @@ Before each round after the first, say in one line how many are left, so that no
 
 ## When to stop
 
+- What to build was named from the start: one round is enough. Then comes the survey.
 - They pick one, or say "that one", "go" or "you decide". With "you decide", take your recommendation and say so in one line. Do not hold on to someone who has decided.
 - Nothing big is open any more. Say what you have in 2 or 3 lines and ask if that is it. Do not start rounds about things that are easy to change once there is something to see, such as colours, wording and small behaviour.
 - After 3 rounds, add a short "so far" with what is settled, so that they can see the end.

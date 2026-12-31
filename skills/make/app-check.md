@@ -22,13 +22,13 @@ For everything with buttons, fields or saved data. Whoever builds it reads this 
 - Stay away for a week. Real life went on, the list did not. The page notices and lets them put it right in a few taps instead of one by one.
 
 **Fingers**
-- Press the main button twice quickly. It counts once, and the second press does not land on whatever appears in that spot next. Try this above all with buttons that close a window, such as Save: the second press reaches what lies behind and marks something nobody touched. Whatever has just come into view ignores presses for the first 400 ms. What was there before reacts at once.
+- Press the main button twice quickly, and in a form the Enter key. It counts once, and the second press does not land on whatever appears in that spot next. Try this above all with buttons that close a window, such as Save: the second press reaches what lies behind and marks something nobody touched. Whatever has just come into view ignores presses for the first 400 ms. What was there before reacts at once.
 - The other way round, a button made for pressing again and again, such as + or "one day more", counts every press, however fast. So do different buttons one after another. What guards against a double press belongs to the single button, never to the whole page.
 - Type half a sentence, then open, delete or press something else, press Escape, or leave it alone until the screen goes back by itself. The text is still there, or it says that nothing was saved.
 - Everything that can be added can also be changed and removed. Anything that deletes asks once or can be undone. A wrong mark can be corrected, and it is clear which state it is in now.
 
 **What people type**
-- Nothing, only spaces, a very long text without spaces, `<b>x</b>`, an emoji. It is refused with a reason, or shown exactly as typed. Nothing is ever cut without a word.
+- Nothing, only spaces, a number the way people write it ("1,000", "200g"), a very long text without spaces, `<b>x</b>`, an emoji. It is refused with a reason, or shown exactly as typed. Nothing is ever cut without a word.
 - Two of the same: the same name, the same day, the same item twice. Both stay visible and are never mixed up.
 - Something new put into a group that is already ticked off is not ticked off with it. Something new whose time today is already over still shows up today and can be marked as done.
 - Change the time or the group of something that is already marked for today. It stays marked, and nothing asks for it a second time today. The new time counts from the next day.

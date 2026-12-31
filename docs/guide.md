@@ -45,7 +45,7 @@ uks writes that page for you. You say what comes to mind and press answers.
 
 ### Four stops where it waits for you
 
-When something new is made, uks asks at four points and goes on only after your answer.
+When something new is made, or something you have is made better, you first pick one of three to five ideas that go in different directions. Then uks asks at four points and goes on only after your answer.
 
 | Stop | What you decide |
 |---|---|
@@ -55,7 +55,7 @@ When something new is made, uks asks at four points and goes on only after your 
 | 4. The yes | The short brief |
 
 - **You decide what is skipped.** "You decide" skips only the question it answers. To hand over everything, say "go on without questions".
-- **Your answers stand at the top of the plan file.** While one of the four lines is empty, nothing gets built and uks goes back to that question.
+- **Your answers stand at the top of the plan file.** While the direction or one of the four answers is missing, nothing gets built and uks goes back to that question.
 - **Some stops are joined.** For a single page, 3 and 4 come together. Without a new screen, 3 is about the skills alone.
 - **Small work asks once.** If you have already written down everything that goes in, you get a few lines on what will be done and say yes. If it is something new, those lines also name one skill that fits, and why.
 
@@ -97,8 +97,8 @@ In Claude Code you can also just say what you want to build. If it is something 
 
 | Kind of task | Agent calls | Order |
 |---|---|---|
-| New feature, checked more | 7 to 10 | scout and idea at the same time, **you answer at the four stops**, plan-checker. What fits into one file and is only for you, uks builds itself. Bigger work, money, other people's data, or anything you called `thorough` yourself goes to maker piece by piece with a reviewer after each. reviewer, tester and guard check it together, and **you look at it** |
-| New feature | 2 to 8 | (scout), (idea), **you answer at the four stops**, (plan-checker), uks builds it or (maker) builds it piece by piece, **you look at it**, then reviewer, (tester) and (guard) together |
+| New feature, checked more | 7 to 10 | idea and scout at the same time, **you pick a direction and answer at the four stops**, plan-checker. What fits into one file and is only for you, uks builds itself. Bigger work, money, other people's data, or anything you called `thorough` yourself goes to maker piece by piece with a reviewer after each. reviewer, tester and guard check it together, and **you look at it** |
+| New feature | 2 to 8 | idea and (scout) at the same time, **you pick a direction and answer at the four stops**, (plan-checker), uks builds it or (maker) builds it piece by piece, **you look at it**, then reviewer, (tester) and (guard) together |
 | Bug | 2 to 4 | (debugger), **you approve**, maker, then reviewer and (tester) together |
 | Small work | 1 to 2 | **you approve** (for something new, the skill as well), uks builds it in the conversation, then reviewer and (guard) together |
 
@@ -120,7 +120,7 @@ This is a real answer, shortened and translated from Korean.
 
 1. **Safety question.** Only when something new keeps things about other people, is opened by others, or takes money or bookings. You say who may see it. For something only you use, there is no question.
 2. **Research.** uks reads the related code. `scout` joins in when something has to be looked up or the project is large. You do nothing, unless there are unsaved changes or an unfinished plan to ask about.
-3. **Idea discussion.** If it is still open what to build, `idea` brings three to five different directions. You give your opinion and pick one, mix them, or drop them all.
+3. **Idea discussion.** `idea` brings three to five different directions: what it could be, or, if you have named it already, ways it could work. For something you have, they are about what to change. You give your opinion and pick one, mix them, or drop them all.
 4. **Decisions.** Two or three short surveys, up to four questions each: how it goes in your life, the level you want, and what is hard to change later, such as money, permissions and stored data. Pressing numbers is enough.
 5. **Three first screens and the skills.** For a new screen, three real first screens open side by side in your browser. They differ in what you meet first and how you use it, not only in colour. Press one, or type its number in the chat. The chat also names the skills that fit, with the reason, and you take them all, fewer or none. Then you say yes to a short summary.
 6. **Plan check.** For larger or riskier work, `plan-checker` looks for gaps and contradictions in the plan file in `docs/plans/`.
@@ -178,7 +178,7 @@ The answer goes into the plan, and `guard` checks at the end that it was built t
 
 ## Discussing ideas
 
-If it is still open what to build, uks talks it through with you, round by round:
+If it is still open what to build, uks talks it through with you, round by round. If you have named it already, one round is usually enough:
 
 1. It starts with something from today: "there is a thing lately where ...", with the source.
 2. It puts three to five alternatives next to each other, with what is good about each and where it usually fails.
@@ -208,7 +208,11 @@ Once it is settled what gets built, uks recommends one to five skills that suit 
 
 The recommendation stands in a block of its own. Each skill has one line: the part it is for, what your thing gets out of it, and why this one and not the other one that was compared. You take them as they are, fewer or none. If nothing fits, it says so.
 
-You decide what to use, and you do the installing. The builder then reads the skill you picked and follows it.
+To compare, it opens three or four of them. If a job has no photos and needs drawn pictures, a skill that forbids drawn pictures drops out, however well known it is.
+
+**If you pick one that is not installed,** uks can install it for you. First it saves nothing and shows how many files there are, whether programs are among them, the results of the security checks and the passages worth reading. After your yes it fetches exactly the version it showed. It goes into this project, or into all of yours if you say so. A skill of the same name that is already there is never overwritten. You can also say "take that skill out", "bring it back" or "is there a newer version?".
+
+You decide what to use. The builder then reads the skill you picked and follows it.
 
 **Connected services (MCP) are looked at too.** If a design file, a table or a database you have connected holds something this work needs, it stands in the same block. uks first says what it would read there. Writing, sending or publishing there is asked each time. Tried once with a shop's menu: it asked by name what it might read, read only what was allowed and wrote nothing there.
 
@@ -369,13 +373,16 @@ Changes that touch login, permissions, payment, passwords or keys get an extra `
 
 ## What it runs, sends and keeps
 
-uks is text that Claude or Codex reads, plus a few small scripts you can read in [`skills/make/scripts`](../skills/make/scripts). It has no server, no account, no hooks and no MCP server, and its author receives nothing from you.
+uks is text that Claude or Codex reads, plus a few small scripts you can read in [`skills/make/scripts`](../skills/make/scripts). It has no server, no account and no MCP server, and its author receives nothing from you. One hook runs by itself, see `talk` below.
 
 **Runs**
 - Your project's own commands, such as its tests, with the permissions you have set.
 - `tap`, to press through what was built. It starts a separate, empty Chrome or Edge without a window, opens a file or an address on this computer in it, and deletes that browser's folder at the end. Your own browser and its sign-ins are not touched.
 - `tap` without Node, only after you say yes, because that browser runs with the protections between pages switched off. The same goes for running it without the browser's sandbox, and for letting Windows run the script that one time.
 - `show`, to put the first screens next to each other in your browser. Only this computer can open that page, and it stops working when you have picked, or after a while if you do not.
+
+- `skills` and `install-skill`: find and compare skills, and save the files of one you said yes to. No program inside a skill is run.
+- `talk`: takes what you wrote and the final answers out of this conversation and saves them as a file. Right after a long conversation was shortened, a hook runs it once by itself and shows Claude again what you said and decided since the last time, only in a conversation that worked with a decision file. It adds about 9,000 characters at most. Claude Code only.
 
 **Sends**
 - What you type and the files that are read go to Claude or Codex, as with everything you do there.
@@ -386,8 +393,11 @@ uks is text that Claude or Codex reads, plus a few small scripts you can read in
 
 **Keeps**
 - In your project: what was built and the plan, in `docs/plans/`. Your answers to the questions stand in the plan. If the craft of a field was researched, one page in `docs/notes/`. For a text, a file with the outline and the facts it looked up, next to your material.
+- Next to the plan, a decision file (`-decisions.md`): one line for each thing that was decided or mended, and when. If a long conversation gets shortened, uks goes on from there.
+- `docs/talk/`: one file for each conversation. It is only copied out of the record Claude Code keeps, so it costs no tokens. Git leaves the folder out, and what looks like a key or password is blanked, but do not rely on that. Each time three earlier conversations have piled up, uks asks whether they can be deleted.
+- Skills you had it install, in `.claude/skills/`. One that was taken out or replaced is not deleted but kept next to it in `skills-before`.
 - In the temporary folder of your computer: first screens, pictures and copies made for a review. uks does not send them anywhere. They stay until you or your computer clear that folder.
-- uks keeps no profile of you and remembers nothing between sessions.
+- uks keeps no profile of you. In the next conversation it knows only what stands in this project.
 
 ## Good to know
 

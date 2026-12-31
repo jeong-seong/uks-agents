@@ -6,48 +6,69 @@ For something new, and for "thorough". `brief.md` says how a rough wish becomes 
 
 ## 1. Research
 
-If `scout` is not needed, read the related files yourself and go on. If it is, call `uks:scout`. Decide on 2 to 4 things you want to know and the folders to look in, and pass them on. If one of the "Expert checks" for this field needs confirming, ask that too. **When something new for people to use is planned, always find out what is current:** what people expect today, what good recent products do, and which tools are up to date. Ideas and plans from memory alone are often a few years old. If the user has already said what goes into it, ask `scout` one question: what people expect today from this kind of thing. **In a field you do not know well, or where the finish decides, such as a game, a film or a deck for investors, ask for the craft as well:** the methods with their names and numbers, and the usual mistakes. **When people will look at it, play it, read it or present it, always ask for two or three really good examples with their links:** stop 2 shows them. If there are none by then, open some yourself first. Read the design skill, `ai-look.md` and, if there is something to press, `app-check.md` in the same message as the call, so that nothing waits. For "thorough", split it into code research and outside research and call both at the same time. Skip this if you already did the research in this conversation. One call to `scout` is normal.
+**It starts with `uks:idea`.** The user is waiting for the first answer, and `idea` finds out by itself what is current in the field and what people say about the products they use today. Pass on the task, the conditions, and which of these it is:
 
-**If it is still open what to build, call `uks:idea` alone.** The user is waiting for the first answer, and `idea` finds out by itself what is current in the field and what people say about the products they use today. Call `scout` in the same message only for facts the plan will rest on, at most 2, such as a law, a price or a limit of a service. Tell it that `idea` covers the trends and the reviews and that a short answer is enough.
+- **Open:** the ideas are what it could be.
+- **Named,** such as "an app for watering my plants": that stands. The ideas are 3 to 5 ways it could work: what it does first for them, and what they no longer have to do.
+- **Something that is there gets better:** read what makes its main screen first, and pass on what works, what its plan still has open and what was turned down before.
 
-**Skills are looked up once, when it is settled what gets built.** Go through the parts of this job one after the other: the look, motion, how it feels on a phone, charts, wording, the tools and services it is built with, and checking it. For each part that this job really has, note the best skill from the list available now, **and the connected service (MCP) that holds or makes what this part needs,** such as their design file, table or database. If several skills could do the same part, open their `SKILL.md` files in one go and take the one that says the most useful and concrete things for this very job, not the famous one. A part that needs nothing special gets no skill. One skill in all is fine, and five are the most. Write "none" in the plan only after you have looked. Then give `scout` the names of the installed ones that fit and have it check whether the official plugin list or GitHub has a better or more recent one. If it was settled from the start, that goes into the call for research. If it was open, call `scout` for this alone after the pick, in the message in which you write the three first screens. Without screens, call it right before the summary.
+It is not called again for ideas that this conversation has already brought, or for an unfinished plan that goes on.
+
+**Call `scout` in the same message for what `idea` leaves out,** 2 to 4 things and the folders to look in. Tell it that `idea` covers the trends and the reviews and that a short answer is enough. Begin the talk as soon as `idea` is back.
+
+- **When people will look at it, play it, read it or present it, always two or three really good examples with their links:** stop 2 shows them. If there are none by then, open some yourself first.
+- Facts the plan will rest on, at most 2, such as a law, a price or a limit of a service, and an "Expert check" of this field that needs confirming.
+- Whether the tools you would build it with are up to date. Plans from memory are often a few years old.
+- **In a field you do not know well, or where the finish decides, such as a game, a film or a deck for investors, the craft as well:** the methods with their names and numbers, and the usual mistakes.
+- The related code, if there is a lot of it.
+
+Read the design skill, `ai-look.md` and, if there is something to press, `app-check.md` in the same message as the calls, so that nothing waits. For "thorough", split `scout` into code research and outside research. Otherwise one call to it is normal.
+
+**Skills are looked up once, when the direction is picked, and before anything is drawn.** Go through the parts of this job one after the other: the look, motion, how it feels on a phone, charts, wording, the tools and services it is built with, and checking it. For each part that this job really has, note the best skill, **and the connected service (MCP) that holds or makes what this part needs,** such as their design file, table or database. Your own list hides many skills and knows none outside, so look with the script:
+
+- `node "${CLAUDE_SKILL_DIR}/scripts/skills.mjs" <words for the kind of work>`, such as `website design` or `game sound`, shows what fits, installed or not. Never a name or project text: the words go to skills.sh.
+- The same with `--open <three or four names> --for <words>` shows what each really says. **The words are what this job turns on,** such as `illustrat photo drawn` when there are no photos: a skill that forbids exactly that drops out, however good it is. **Do this for the part that decides most, usually the look, also when you know one of them well,** and with one that is not installed if any fits. Without Node, open the `SKILL.md` files and give `scout` the search outside.
+- Take the one that says the most useful and concrete things for this very job, not the famous one. If two are equal, take the installed one. Fill in "Skills compared" in the plan.
+
+A part that needs nothing special gets no skill.
 
 **A page that needs a real browser.** If `scout` or `idea` names one, and what stands there could change what gets built, and you have browser tools, ask the user in one line, together with your next question: which page, what you hope to find there, and that it would open in their own browser, where they are signed in. After a yes, open that one page, read it, and touch nothing else on it. Do not sign in anywhere, and do not use this for sites that refuse automatic reading, such as Reddit. Without a yes, go on without the page.
 
-**Once it is settled what gets built, start the plan file with nothing but the four lines of "What the user answered", still empty,** and fill in each one when its answer comes. The rest waits for the decisions, or it gets written twice. Only for "thorough", save the research right away.
+**Once the direction is picked, start the plan file with nothing but the lines of "What the user answered", the first one filled in, and the empty line "Skills compared".** Fill in each one when its time comes. **Start the decision file of the template in the same message.** The rest waits for the decisions, or it gets written twice. Only for "thorough", save the research right away.
 
 ## 2. Discussing ideas and deciding
 
-**There are four stops. At each one you ask, and wait for the answer:**
+**First the direction, then four stops. Each time you ask, and wait for the answer:**
 
 | Stop | What the user decides there | How |
 |---|---|---|
+| The direction | which of the 3 to 5 ideas, or a mix | points 1 and 2 |
 | 1. Their life | who uses it, and what really happens around it | point 4 |
 | 2. The level | which real example comes closest, what it must never be, what they can give and which tool on their computer helps, how far to go now | point 4 |
 | 3. The pick | one of three first screens, and the skills and connected services | points 3 and 7 |
 | 4. The yes | the short form of the brief | point 8 |
 
-- **Only the user's own "you decide" takes a stop away,** and only the one it answers. Take your recommendation there and go on to the next stop. When you offer these words yourself, offer them for the questions in that message. Only if they said it about everything, such as "go on without questions", does it cover all four.
+- **Only the user's own "you decide" takes a question away,** and only the one it answers. Take your recommendation there. The other questions of that stop are still asked. Only if they said it about everything, such as "go on without questions", does it cover all of them.
 - What they have told you already is not asked again. The stop asks the rest.
-- Stops 1 and 2 never share a message, because the answers to the first change what the second offers. For a single page, 3 and 4 fit into one.
-- Without a new screen, stop 3 is about the skills alone and stands in the message of stop 4.
-- **While one of the four lines in the plan is empty, nothing gets built:** go back to that stop.
+- Stops 1 and 2 never share a message, because the answers to the first change what the second offers. **For a single page, 3 and 4 are one message:** the short form of the brief stands with the three screens, and you say there and on the button (the second phrase of `show.mjs`) that the one they pick gets built.
+- **While one of these lines in the plan is empty, nothing gets built:** go back to that stop.
 
-1. If it is still open what to build, pass the task and the conditions to `uks:idea`, together with research you already have.
-2. **Then talk it through with the user, round by round.** Read `${CLAUDE_SKILL_DIR}/idea-talk.md` and work by it: something current that fits, 3 to 5 alternatives, one question, then the next round built on the answer, until they pick. Do this as a specialist in that field, and do not just hand over a list. What comes out of the discussion is the user's decision. If they went on without answering a question that could change what gets built, repeat in one line what you assumed.
+1. The ideas of `uks:idea` are on the table (section 1). If they are not, call it now.
+2. **Then talk it through with the user, round by round.** Read `${CLAUDE_SKILL_DIR}/idea-talk.md` and work by it, until they pick. If the user said to go on without questions, take your recommendation and say so in one line. If they went on without answering a question that could change what gets built, repeat in one line what you assumed.
 3. **Show the user once which skills fit, and let them choose:** in the message with the three first screens (point 7), or without those in the summary (point 8). The talk about ideas is about the idea alone. They stand in a block of their own, the last thing before the questions, never inside another paragraph:
 
    > **Skills for this work**
-   > `name`, installed: the part it is for, what this thing gets out of it, and why this one and not `the other one you opened`
+   > `name`, installed (recommended): the part it is for and what this thing gets out of it
+   > `the next one you opened`, installed: what it would do better here, and why it comes second
+   > `owner/repo/skill`, not installed (only if one is worth it): what it does that the others do not, installs, stars, last change
    > `service`, connected (only if one fits): what you would read or make there for this work
    >
-   > Go with this (recommended), fewer, or none?
+   > Go with the first (recommended), another one, or none?
 
-   - One to five, a line each, the leading one first, each for a part of the work of its own, such as the look, the motion, the wording or the testing, and only those this thing clearly gains from. One is fine. If none fits, the block says so in one line and asks nothing.
-   - The question stands next to the one this message asks anyway. With a tool that shows answers to press, put both into one call. If they do not answer it, go with your choice. What they agree to goes into the plan under "Skills to use".
-   - Found on GitHub, and better than the installed ones or good at something they leave out, such as how a game feels: say what it does that the installed ones do not, and show the address, installs, stars, last update and any security warning. The user decides and installs it, because it contains instructions written by someone else. Do not wait for that. Go on with what is there. Once the user says it is installed, find its `SKILL.md`, read it, and use it from then on like the others: into the plan, and to every agent whose work it is about.
-   - If you looked on GitHub, say in half a sentence what came of it, also when the installed ones are the best. What `scout` found and you leave out, the user never gets to choose.
-4. **Stops 1 and 2 are a survey, once the idea is picked.** An idea says what the thing is. It does not say what happens around it every week, and that is where such things fail later. Read "The survey" in `idea-talk.md` and work by it. It comes before any screen, summary or plan, also when the idea sounds clear to you. It is there to fill the ten lines of the brief: a question that fills none of them is left out.
+   - The ones you compared first, so that there is a real choice. Then up to four more, a line each, for other parts, and only those this thing clearly gains from. If none fits, the block says so in one line and asks nothing.
+   - The question stands next to the one this message asks anyway. With a tool that shows answers to press, put both into one call. If they do not answer it, go with your choice of skills. **A connected service is read only after a yes to that service.** No answer, "you decide" and "go on without questions" are not that yes.
+   - **One that is not installed:** when they pick it, `node "${CLAUDE_SKILL_DIR}/scripts/install-skill.mjs" owner/repo/skill` shows what would come in and saves nothing. Read the passages it names, say in plain words what stands out and where it would go, and ask. **Only a yes after that lets you run it with `--yes`,** because it holds instructions written by someone else. Without a yes, go on with what is there. If none was worth showing, say so in half a sentence.
+4. **Stops 1 and 2 are a survey, once the idea is picked.** An idea says what the thing is. It does not say what happens around it every week, and that is where such things fail later. Read "The survey" in `idea-talk.md` and work by it. It comes before any screen or summary, also when the idea sounds clear to you. It is there to fill the ten lines of the brief: a question that fills none of them is left out.
    **Between the stops you decide,** such as wording, layout and small behaviour, and write it in the plan under "Decided without asking". The user reacts to it in step 5.
 5. **Decide yourself how much checking the work gets, and do not ask.** Someone who wants a thing built cannot know this, and the question only stops them. What they said goes first, such as "just a draft", "quickly" or "꼼꼼히".
    - **Careful**, which is "Thorough" below: people will come back to it, such as an app with saved data or several screens, or a mistake costs money, touches other people's data or cannot be undone.
@@ -60,14 +81,14 @@ If `scout` is not needed, read the related files yourself and go on. If it is, c
    - **What they want it to feel like, and which photos they have,** comes from stop 2. Draw the first screens in the direction they picked there.
    - **Pictures, characters, sound or 3D:** do not make do with rough shapes. Part 1 of `${CLAUDE_SKILL_DIR}/studio.md` shows the ways to get them. Choose what fits this work and this computer, and settle it here, because the layout depends on it.
 7. **If there is a new screen, let them pick from three first screens** before you ask for the yes. People who cannot describe what they want recognise it at once when they see it.
-   - Write `1.html`, `2.html` and `3.html` into a new temporary folder outside the project, all three in one message. Each is the whole first screen in its real size with this person's own things in it, at the moment they will open it most, drawn in the design direction. They differ in **what the eye meets first and how it is used**, never only in colour. Keep each under about 120 lines: this is about the arrangement, and the finished screen goes well beyond it.
+   - Write `1.html`, `2.html` and `3.html` into a new temporary folder outside the project, all three in one message. Each is the whole first screen in its real size with this person's own things in it, at the moment they will open it most, drawn in the design direction. All three carry out the direction they picked. They differ in **what the eye meets first and how it is used**, never only in colour. Keep each under about 120 lines: this is about the arrangement, and the finished screen goes well beyond it.
    - Give each a `<title>`, a `<meta name="description">` with one line on what is good about it and what it costs, and the one you recommend `<meta name="pick" content="yes">`.
    - Run `node "${CLAUDE_SKILL_DIR}/scripts/show.mjs" <folder> --words "..."` **in the background**, with the five phrases in the user's language as the top of the file shows, and `--wide` for a website. It opens their browser. Say in the chat in one line each what the three are and which one you would take, that they can press one or simply write the number, and below that the block with the skills (point 3). Then stop. The script ends by itself when they press and tells you what they picked: go on from there without asking again. If they answer in the chat first, stop the script.
    - Without Node, copy `scripts/three.html` into the folder and open it in their browser. It shows the three with big numbers, and they write the number in the chat. If they are not at this computer, send them a picture of the three with the tool the app has for that, or describe them.
    - What they picked and what they wrote goes into the plan, with the path of the picked file for `maker`. The other two go under "Approaches not chosen".
 8. **Show the short form of the brief,** as `brief.md` says under "Write it and show it", with the block of the skills (point 3) if they have not seen it yet, and get a yes. Leave out the small decisions. If they answer with something new instead of a yes, more is likely missing: say how it changes the plan and ask once more before you start.
 
-**Before the yes at stop 4, do not create or edit any file except the plan.** Picking an idea is not that yes. It means the user saw what will be built, with everything that is hard to change later, and said yes.
+**Before the yes at stop 4, nothing in the project is created or edited except the plan, its decision file and a skill they had you install.** Picking an idea is not that yes. It means the user saw what will be built, with everything that is hard to change later.
 
 ## 3. Plan
 
@@ -108,7 +129,7 @@ If `scout` is not needed, read the related files yourself and go on. If it is, c
 - **Nobody waits for a review.** When a piece is done, copy its files to a temporary folder. Then call `uks:reviewer` on that copy and send the next piece to `maker`, both in one message.
 - **The look and the checks go on at the same time.** For the piece with the screens, tell `maker` to look at its first pictures, fix what is broken, and report as soon as everything can be pressed and is still there after a restart. Copy the files then. In one message, call `reviewer`, `tester` and `guard` on the copy, and send `maker` on to polish the look in the real files, for as long as it gets better, two rounds as a rule. Tell `tester` that the look is still being worked on. When both are done, everything the checks found goes to `maker` in one go. Look at the last pictures yourself and show them as in step 5.
 - A first piece whose rules and examples all stand in the plan goes to `maker` with `model: "sonnet"`, also when it is about money. The tests show whether it is right.
-- Fixes and the next piece go to the `maker` that built the last one, with `SendMessage`. It knows the files. A new one would read everything again. What the review of an earlier piece found goes to it as soon as it is done, named by function and not by line, because the lines have moved. If the review shows that the piece was built on a wrong idea, stop `maker` and tell it first.
+- Fixes and the next piece go to the `maker` that built the last one, with `SendMessage`. It knows the files. What the review of an earlier piece found goes to it as soon as it is done, named by function and not by line, because the lines have moved. If the review shows that the piece was built on a wrong idea, stop `maker` and tell it first.
 
 ## 5. Show it and ask
 
@@ -118,12 +139,12 @@ Before the checks, show the user what was built, because people can say what the
 - List what you "decided without asking" in 2 to 5 short lines, in plain words.
 - Hold it next to "The bar" yourself first, and say honestly where it does not reach it yet.
 - Ask one question: what bothers them, or what should be different? If one decision matters most, ask about that one and say what you would do.
-- Make the changes the user wants, or pass them to `maker` if it built that piece, and show it again. What they liked and turned down goes under "Taste" in the brief. Go on when the user is happy. These changes do not count as rounds of fixes.
+- Make the changes the user wants, or pass them to `maker` if it built that piece, and show it again. Go on when the user is happy. These changes do not count as rounds of fixes.
 - Skip the question if nothing was decided without asking and there is nothing to see. If the user said to go on without questions, do not stop here. Put the list in the final report.
 
 ## 6. Check
 
-For "thorough" this has already happened while the look was polished. Otherwise, call `uks:reviewer` and, if needed, `uks:tester` and `uks:guard` **in one message, so that they run at the same time**. `reviewer` reads and `tester` presses. Do not ask either of them to do the work of the other. **For something that keeps or counts data, call two testers in that message,** one told "first round" and the other "second round". They check the same as one would, in about half the time. When `tester` looks at a screen, tell `reviewer` to leave the look to it. Tell `tester` which screenshots exist already, so that it does not take the same ones again. Collect everything they found and fix it in one go, or send it to `maker` if it built that piece.
+For "thorough" this has already happened, on the copy: what has changed since, other than looks, goes to `reviewer` once more, and to `guard` or `tester` if it touches their part. Otherwise, call `uks:reviewer` and, if needed, `uks:tester` and `uks:guard` **in one message, so that they run at the same time**. `reviewer` reads and `tester` presses. **For something that keeps or counts data, call two testers in that message,** one told "first round" and the other "second round". They check the same as one would, in about half the time. When `tester` looks at a screen, tell `reviewer` to leave the look to it. Tell `tester` which screenshots exist already, so that it does not take the same ones again. Collect everything they found and fix it in one go, or send it to `maker` if it built that piece.
 
 ## 7. Wrap-up
 

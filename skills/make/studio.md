@@ -21,7 +21,7 @@ For a field with a craft of its own, do not start from what comes to mind. Have 
 
 ## 3. Who makes what
 
-Put a table into the plan: part, who makes it, the folder only they write in, what they need from others, "done means".
+Fill in the table "Who makes what" of the plan.
 
 - **Divide by trade, each with its own folder,** such as `assets/`, `game/` and `docs/notes/`. Before two work at the same time, write down where the parts meet: names of files, sizes, formats, names of functions.
 - **At most three at the same time, and only if no file belongs to two of them.** More of them overwrite each other, and the allowance is gone before anything is finished. What shares a file goes one after the other.
@@ -48,7 +48,7 @@ The user has a limited amount per sitting, and it can end in the middle of a sen
 - **Cut the work so that each sitting ends with something finished.** First comes what the user notices most and what is most uncertain. Keep about a fifth for checking, mending and handing over.
 - **When about four fifths are used, or the app warns:** start nothing new, call no more agents, finish what is open, write down where it stands.
 - Save on agents that repeat each other, on reading things twice and on building things twice. Never on the brief, the first part or the last check. Do not use up what is there just because it is there.
-- **Write "Where it stands" in the plan after every part,** not only at the end: what works now, what is half done and in which files, the next step in one sentence, what the user decided. Someone who knows nothing of this conversation has to be able to go on from it.
+- **Write "Where it stands" in the plan after every part,** not only at the end. Someone who knows nothing of this conversation has to be able to go on from it.
 - When it does run out, say what is finished, what is not, when it goes on if you can see that, and that `/uks go on` picks it up right there. If the app can start work at a set time, offer it, and set it up only after a yes.
 
 ## 7. Keep the user in it
