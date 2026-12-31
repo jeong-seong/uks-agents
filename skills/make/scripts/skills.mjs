@@ -38,12 +38,13 @@ const outside = async (id) => {
   const [owner, repo, ...rest] = id.split('/'), skill = rest.join('/'), raw = `https://raw.githubusercontent.com/${owner}/${repo}/HEAD/`, api = `https://api.github.com/repos/${owner}/${repo}`;
   let place, text;
   for (const p of [`skills/${skill}/SKILL.md`, `${skill}/SKILL.md`, `.claude/skills/${skill}/SKILL.md`]) if ((text = await get(raw + p))) { place = p; break; }
-  if (!text) for (const p of ((await get(`${api}/git/trees/HEAD?recursive=1`, 'json'))?.tree || []).map((f) => f.path).filter((f) => /(^|\/)SKILL\.md$/.test(f)).slice(0, 40)) {
-    const t = await get(raw + p); if (t && read(t, '', '', '').short.toLowerCase() === skill) { place = p; text = t; break; }
-  }
+  const tree = text && !needs.length ? [] : ((await get(`${api}/git/trees/HEAD?recursive=1`, 'json'))?.tree || []).filter((f) => !(f.size > 2e5)).map((f) => f.path), all = (ps) => Promise.all(ps.map((p) => get(raw + p)));
+  const others = text ? [] : tree.filter((f) => /(^|\/)SKILL\.md$/.test(f)).slice(0, 40);
+  for (let i = 0; !text && i < others.length; i += 10) { const ten = others.slice(i, i + 10), ts = await all(ten), n = ts.findIndex((t) => t && read(t, '', '', '').short.toLowerCase() === skill); if (n >= 0) { place = ten[n]; text = ts[n]; } }
   if (!text) return null;
+  const at = place.slice(0, -'SKILL.md'.length), more = needs.length ? tree.filter((f) => f.startsWith(at) && f !== place && /\.md$/i.test(f)).slice(0, 20) : [], texts = await all(more);
   const about = await get(api, 'json');
-  return { ...read(text, skill, '', `https://github.com/${owner}/${repo}/blob/HEAD/${place}`), name: id, note: about ? `${about.stargazers_count.toLocaleString('en')} stars for the whole collection, last change ${about.pushed_at.slice(0, 10)}. ` : '' };
+  return { ...read(text, skill, '', `https://github.com/${owner}/${repo}/blob/HEAD/${place}`), name: id, pages: [['SKILL.md', text], ...more.map((f, i) => [f.slice(at.length), texts[i] || ''])], note: about ? `${about.stargazers_count.toLocaleString('en')} stars for the whole collection, last change ${about.pushed_at.slice(0, 10)}. ` : '' };
 };
 
 for (let d = process.cwd(); ; d = path.dirname(d)) { for (const s of ['.claude', '.agents']) under(path.join(d, s, 'skills')).forEach((x) => add(x)); if (d === path.dirname(d)) break; }
@@ -56,13 +57,14 @@ for (const [id, places] of Object.entries(json(path.join(claude, 'plugins', 'ins
   for (const s of own ? [].concat(own) : ['skills']) { const d = path.join(root, s); add(d, plugin); under(d).forEach((x) => add(x, plugin)); }
 }
 
+const NO = /\b(never|not|no|don't|avoid|only|must|instead|ban(ned)?|forbid(den)?|without|except)\b|금지|않|말 것|마세요|마라/i;
 const cut = (s, n) => (s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + ' ...' : s);
 // Lines about what this job needs. Those that forbid or demand something come first.
 const about = (s) => {
   const files = [], walk = (d, deep) => under(d).forEach((f) => { try { fs.statSync(f).isDirectory() ? deep < 3 && walk(f, deep + 1) : /\.md$/i.test(f) && files.length < 80 && files.push(f); } catch { /* a broken link */ } });
   if (s.note === undefined) walk(path.dirname(s.file), 0);
-  const all = (files.length ? files.map((f) => [path.relative(path.dirname(s.file), f), fs.readFileSync(f, 'utf8')]) : [['SKILL.md', s.body]]).flatMap(([f, t]) => t.split(/\r?\n/).map((l, i, ls) => ({ at: `${f}:${i + 1}`, l: (l.length < 130 && !/[.:;!?|)]\s*$/.test(l) ? `${l.trim()} ${(ls[i + 1] || '').trim()}` : l).trim() }))).filter((x) => x.l.length > 25 && needs.some((w) => x.l.toLowerCase().includes(w)));
-  const strict = (x) => (/\b(never|not|no|don't|avoid|only|must|instead|ban(ned)?|forbid(den)?|without|except)\b/i.test(x.l) ? 1 : 0) + needs.filter((w) => x.l.toLowerCase().includes(w)).length / 3 + (/^SKILL\.md/.test(x.at) ? 0.7 : 0) - x.at.split(/[\\/]/).length / 4;
+  const all = (files.length ? files.map((f) => [path.relative(path.dirname(s.file), f), fs.readFileSync(f, 'utf8')]) : s.pages || [['SKILL.md', s.body]]).flatMap(([f, t]) => t.split(/\r?\n/).map((l, i, ls) => ({ at: `${f}:${i + 1}`, l: (l.trim() && l.length < 130 && !/[.:;!?|)]\s*$/.test(l) ? `${l.trim()} ${(ls[i + 1] || '').trim()}` : l).trim() }))).filter((x) => (x.l.length > 25 || NO.test(x.l)) && needs.some((w) => x.l.toLowerCase().includes(w)));
+  const strict = (x) => (NO.test(x.l) ? 1 : 0) + needs.filter((w) => x.l.toLowerCase().includes(w)).length / 3 + (/^SKILL\.md/.test(x.at) ? 0.7 : 0) - x.at.split(/[\\/]/).length / 4;
   const perFile = {}, seen = new Set(), best = all.map((x) => ({ x, n: strict(x) })).sort((a, b) => b.n - a.n).map((y) => y.x).filter((x) => { const f = x.at.replace(/:\d+$/, ''), n = +x.at.slice(f.length + 1); if (seen.has(`${f}:${n - 1}`) || seen.has(`${f}:${n + 1}`)) return false; seen.add(x.at); return (perFile[f] = (perFile[f] || 0) + 1) <= 3; }).slice(0, 9);
   return `About ${needs.join(', ')} (${all.length} lines${all.length > 9 ? ', the 9 strictest' : ''}):\n${best.map((x) => { const i = Math.max(0, Math.min(...needs.map((w) => x.l.toLowerCase().indexOf(w)).filter((n) => n >= 0)) - 120); return `  ${x.at}  ${i ? '... ' : ''}${cut(x.l.slice(i), 260)}`; }).join('\n') || '  nothing'}\n\n`;
 };

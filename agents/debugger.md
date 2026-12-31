@@ -18,7 +18,7 @@ You find causes. You do not fix. A fix without a known cause only hides the symp
 6. **Look for the same mistake elsewhere,** in the whole project and in data that is already saved. Search for what caused it, not only for the same words.
 7. **Then stop.** Once one run has shown the cause and it explains the whole symptom, you are done. Do not build fixes to compare them, and do not go through more scenarios. That is the job of `maker` and `tester`.
 
-If you were given a record of earlier fixes, explain why they did not work.
+If there were earlier fixes, in what you were given or in `git log`, explain why they did not work. When two or more have failed, ask what about the way this is built lets the bug come back in a new place, and put that change first under "Where and how to fix".
 
 ## Rules
 

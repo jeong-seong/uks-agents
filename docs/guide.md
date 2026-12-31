@@ -212,7 +212,7 @@ To compare, it opens three or four of them. If a job has no photos and needs dra
 
 **If you pick one that is not installed,** uks can install it for you. First it saves nothing and shows how many files there are, whether programs are among them, the results of the security checks and the passages worth reading. After your yes it fetches exactly the version it showed. It goes into this project, or into all of yours if you say so. A skill of the same name that is already there is never overwritten. You can also say "take that skill out", "bring it back" or "is there a newer version?".
 
-You decide what to use, and you do the installing. The builder then reads the skill you picked and follows it.
+You decide what to use. The builder then reads the skill you picked and follows it.
 
 **Connected services (MCP) are looked at too.** If a design file, a table or a database you have connected holds something this work needs, it stands in the same block. uks first says what it would read there. Writing, sending or publishing there is asked each time. Tried once with a shop's menu: it asked by name what it might read, read only what was allowed and wrote nothing there.
 
@@ -382,7 +382,7 @@ uks is text that Claude or Codex reads, plus a few small scripts you can read in
 - `show`, to put the first screens next to each other in your browser. Only this computer can open that page, and it stops working when you have picked, or after a while if you do not.
 
 - `skills` and `install-skill`: find and compare skills, and save the files of one you said yes to. No program inside a skill is run.
-- `talk`: takes what you wrote and the final answers out of this conversation and saves them as a file. Right after a long conversation was shortened, a hook runs it once by itself and shows Claude again what you said and decided since the last time, only in projects with a decision file. It adds about 9,000 characters at most. Claude Code only.
+- `talk`: takes what you wrote and the final answers out of this conversation and saves them as a file. Right after a long conversation was shortened, a hook runs it once by itself and shows Claude again what you said and decided since the last time, only in a conversation that worked with a decision file. It adds about 9,000 characters at most. Claude Code only.
 
 **Sends**
 - What you type and the files that are read go to Claude or Codex, as with everything you do there.

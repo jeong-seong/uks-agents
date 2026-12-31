@@ -189,7 +189,7 @@ uks is text that Claude or Codex reads, plus a few small scripts you can read in
 
 - **Runs** your project's own commands, and a separate, empty Chrome or Edge to press through what was built.
 - **Sends** what you type and the files it reads to Claude or Codex, as always, and search words when it researches. Another AI gets something only after you say yes.
-- **Keeps** the plan in your project and pictures in your temporary folder. It keeps no profile of you.
+- **Keeps** the plan and a record of the conversation in your project, and pictures in your temporary folder. It keeps no profile of you.
 
 [The full list](docs/guide.md#what-it-runs-sends-and-keeps)
 

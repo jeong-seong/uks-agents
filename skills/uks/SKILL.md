@@ -41,6 +41,6 @@ In a file you were sent to read, `${CLAUDE_SKILL_DIR}` is the folder of that fil
 
 ## When you call an agent
 
-Give it their words, the files they named and the language to answer in. If they named nothing, `reviewer` and `guard` look at every change that has not been committed, `tester` at the basic usage in the README, and `plan-checker` at the newest file in `docs/plans/`.
+Give it their words, the files they named and the language to answer in. If they named nothing, `reviewer` and `guard` look at every change that has not been committed, `tester` at the basic usage in the README, and `plan-checker` at the newest file in `docs/plans/` without `-decisions` in its name.
 
 Then tell the user in their language what came out: the answer to their question first, then every finding with what it means for the person using the thing. Do not drop any, and do not make them sound smaller. If something should be fixed, ask at the end whether to do it. After a yes, call `uks:make` with the findings as the task.

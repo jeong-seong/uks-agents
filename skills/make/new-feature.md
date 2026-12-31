@@ -73,7 +73,7 @@ A part that needs nothing special gets no skill.
    - What they picked and what they wrote goes into the plan, with the path of the picked file for `maker`. The other two go under "Approaches not chosen".
 8. **Show the short form of the brief,** as `brief.md` says under "Write it and show it", with the block of the skills (point 3) if they have not seen it yet, and get a yes. Leave out the small decisions. If they answer with something new instead of a yes, more is likely missing: say how it changes the plan and ask once more before you start.
 
-**Before the yes at stop 4, do not create or edit any file except the plan.** Picking an idea is not that yes. It means the user saw what will be built, with everything that is hard to change later, and said yes.
+**Before the yes at stop 4, nothing in the project is created or edited except the plan, its decision file and a skill they had you install.** Picking an idea is not that yes. It means the user saw what will be built, with everything that is hard to change later.
 
 ## 3. Plan
 
@@ -114,7 +114,7 @@ A part that needs nothing special gets no skill.
 - **Nobody waits for a review.** When a piece is done, copy its files to a temporary folder. Then call `uks:reviewer` on that copy and send the next piece to `maker`, both in one message.
 - **The look and the checks go on at the same time.** For the piece with the screens, tell `maker` to look at its first pictures, fix what is broken, and report as soon as everything can be pressed and is still there after a restart. Copy the files then. In one message, call `reviewer`, `tester` and `guard` on the copy, and send `maker` on to polish the look in the real files, for as long as it gets better, two rounds as a rule. Tell `tester` that the look is still being worked on. When both are done, everything the checks found goes to `maker` in one go. Look at the last pictures yourself and show them as in step 5.
 - A first piece whose rules and examples all stand in the plan goes to `maker` with `model: "sonnet"`, also when it is about money. The tests show whether it is right.
-- Fixes and the next piece go to the `maker` that built the last one, with `SendMessage`. It knows the files. A new one would read everything again. What the review of an earlier piece found goes to it as soon as it is done, named by function and not by line, because the lines have moved. If the review shows that the piece was built on a wrong idea, stop `maker` and tell it first.
+- Fixes and the next piece go to the `maker` that built the last one, with `SendMessage`. It knows the files. What the review of an earlier piece found goes to it as soon as it is done, named by function and not by line, because the lines have moved. If the review shows that the piece was built on a wrong idea, stop `maker` and tell it first.
 
 ## 5. Show it and ask
 
@@ -129,7 +129,7 @@ Before the checks, show the user what was built, because people can say what the
 
 ## 6. Check
 
-For "thorough" this has already happened while the look was polished. Otherwise, call `uks:reviewer` and, if needed, `uks:tester` and `uks:guard` **in one message, so that they run at the same time**. `reviewer` reads and `tester` presses. Do not ask either of them to do the work of the other. **For something that keeps or counts data, call two testers in that message,** one told "first round" and the other "second round". They check the same as one would, in about half the time. When `tester` looks at a screen, tell `reviewer` to leave the look to it. Tell `tester` which screenshots exist already, so that it does not take the same ones again. Collect everything they found and fix it in one go, or send it to `maker` if it built that piece.
+For "thorough" this has already happened, on the copy: what has changed since, other than looks, goes to `reviewer` once more, and to `guard` or `tester` if it touches their part. Otherwise, call `uks:reviewer` and, if needed, `uks:tester` and `uks:guard` **in one message, so that they run at the same time**. `reviewer` reads and `tester` presses. **For something that keeps or counts data, call two testers in that message,** one told "first round" and the other "second round". They check the same as one would, in about half the time. When `tester` looks at a screen, tell `reviewer` to leave the look to it. Tell `tester` which screenshots exist already, so that it does not take the same ones again. Collect everything they found and fix it in one go, or send it to `maker` if it built that piece.
 
 ## 7. Wrap-up
 

@@ -8,6 +8,7 @@
 //
 // Where to: this project (.claude/skills). --everywhere for all projects of this user, --codex for Codex (.agents/skills).
 // An update is the same two steps with --replace. The old one is never deleted, only moved to a folder "skills-before" next to "skills".
+// Two files whose names differ only in capital letters: the second is left out, and only with --leave-out, after the user was asked.
 // Nothing in the skill is run. Needs Node 18 or newer.
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -17,7 +18,7 @@ import path from 'node:path';
 const args = process.argv.slice(2);
 const flag = (n) => { const i = args.indexOf(n); if (i >= 0) args.splice(i, 1); return i >= 0; };
 const value = (n) => { const i = args.indexOf(n); return i < 0 ? '' : args.splice(i, 2)[1] || ''; };
-const everywhere = flag('--everywhere'), codex = flag('--codex'), replace = flag('--replace'), check = flag('--check');
+const everywhere = flag('--everywhere'), codex = flag('--codex'), replace = flag('--replace'), check = flag('--check'), leaveOut = flag('--leave-out');
 const yes = value('--yes'), remove = value('--remove'), back = value('--back');
 const home = everywhere ? (codex ? path.join(os.homedir(), '.agents') : process.env.CLAUDE_CONFIG_DIR || path.join(os.homedir(), '.claude')) : path.resolve(codex ? '.agents' : '.claude');
 const skills = path.join(home, 'skills'), before = path.join(home, 'skills-before'), MARK = '.installed-from.json';
@@ -69,18 +70,24 @@ const tree = await get(`${api}/git/trees/${version}?recursive=1`, 'json'); if (!
 const raw = (p) => get(`https://raw.githubusercontent.com/${owner}/${repo}/${version}/${p.split('/').map(encodeURIComponent).join('/')}`, 'arrayBuffer').then((b) => b && Buffer.from(b));
 const field = (text, k) => (text.replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---/)?.[1].match(new RegExp(`^${k}:[ \\t]*(.*)`, 'm'))?.[1] || '').trim().replace(/^(["'])(.*)\1$/, '$2');
 
+if (tree.truncated) stop('This collection is too big to be shown in full, so nothing can be said about its files.');
+
 // The folder: by its own name first, otherwise by the name inside SKILL.md.
-const all = tree.tree.map((f) => f.path).filter((p) => /(^|\/)SKILL\.md$/.test(p)), named = all.filter((p) => p.split('/').at(-2) === skill).sort((a, b) => a.length - b.length);
+const all = tree.tree.filter((f) => /(^|\/)SKILL\.md$/.test(f.path) && !(f.size > 2e5)).map((f) => f.path), named = all.filter((p) => p.split('/').at(-2) === skill).sort((a, b) => a.length - b.length);
 let main = named[0];
-if (!main) for (const p of all.slice(0, 60)) if (field((await raw(p))?.toString('utf8') || '', 'name') === skill) { main = p; break; }
+for (let i = 0; !main && i < Math.min(all.length, 60); i += 10) { const ten = all.slice(i, i + 10), names = await Promise.all(ten.map(async (p) => field((await raw(p))?.toString('utf8') || '', 'name'))); main = ten[names.indexOf(skill)]; }
 if (!main) stop(`No skill named ${skill} in ${owner}/${repo}.`);
 const folder = main.split('/').slice(0, -1).join('/'), list = tree.tree.filter((f) => f.type !== 'tree' && (folder ? f.path.startsWith(`${folder}/`) : f.path === 'SKILL.md')).map((f) => ({ ...f, name: folder ? f.path.slice(folder.length + 1) : f.path }));
 const size = list.reduce((n, f) => n + (f.size || 0), 0);
-if (tree.truncated) stop('This collection is too big to be shown in full, so nothing can be said about its files.');
 if (list.length > 200 || size > 5e6) stop(`${list.length} files, ${Math.round(size / 1000)} KB: too much for this way. Its own page says how to install it: https://skills.sh/${id}`);
 if (list.some((f) => f.type !== 'blob' || f.mode === '120000' || f.name === MARK || f.name.split('/').some((part) => !part || /^\.\.?$|[<>:"|?*\\\x00-\x1f]|[. ]$/.test(part)))) stop('It holds links or file names that are not safe to save. Nothing was saved.');
+// On Windows and Mac, SKILL.md and skill.md are one file: the second would replace the one that was shown.
+const same = (f) => f.name.normalize('NFC').toLowerCase(), first = new Map();
+for (const f of [...list].sort((a, b) => (b.name === 'SKILL.md') - (a.name === 'SKILL.md'))) if (!first.has(same(f))) first.set(same(f), f);
+const keep = list.filter((f) => first.get(same(f)) === f), twins = list.filter((f) => !keep.includes(f)).map((f) => f.name);
+if (yes && twins.length && !leaveOut) stop(`${twins.join(', ')} cannot stand next to a file of the same name. Nothing was saved. Ask the user first, then add --leave-out.`);
 
-const files = []; for (let i = 0; i < list.length; i += 10) files.push(...(await Promise.all(list.slice(i, i + 10).map(async (f) => ({ name: f.name, data: await raw(f.path) })))));
+const files = []; for (let i = 0; i < keep.length; i += 10) files.push(...(await Promise.all(keep.slice(i, i + 10).map(async (f) => ({ name: f.name, data: await raw(f.path) })))));
 if (files.some((f) => !f.data)) stop('Not every file could be fetched. Nothing was saved.');
 const target = path.join(skills, skill), there = fs.existsSync(target);
 
@@ -91,17 +98,20 @@ if (!yes) {
   const hits = new Map(); for (const f of files) { const t = f.data.toString('utf8'); if (t.includes('\u0000')) continue; for (const [re, why] of WATCH) { const m = t.match(re); if (m) hits.set(why, [...(hits.get(why) || []), `${f.name}:${t.slice(0, m.index).split('\n').length}`]); } }
   const [about, last, page] = await Promise.all([get(api, 'json'), get(`${api}/commits?path=${encodeURIComponent(folder)}&sha=${version}&per_page=1`, 'json'), get(`https://skills.sh/${id}`)]);
   const seen = (page || '').replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').match(/Security Audits (.{0,160}?) Browse/)?.[1];
+  const speaks = twins.flatMap((n) => files.flatMap((f) => f.data.toString('utf8').split('\n').flatMap((l, i) => (l.includes(n.split('/').at(-1)) ? [`${f.name}:${i + 1}`] : []))));
   const run = files.filter((f) => /\.(m?js|cjs|ts|py|sh|ps1|bat|cmd|exe|dll|rb|pl)$/i.test(f.name));
   console.log(`${id}\n  ${field(files.find((f) => f.name === 'SKILL.md').data.toString('utf8'), 'description').slice(0, 400)}
   ${files.length} files, ${Math.max(1, Math.round(size / 1000))} KB${run.length ? `, ${run.length} of them programs (${run.slice(0, 6).map((f) => f.name).join(', ')}${run.length > 6 ? ', ...' : ''})` : ', only text and pictures, no programs'}
   Licence: ${about?.license?.spdx_id && about.license.spdx_id !== 'NOASSERTION' ? about.license.spdx_id : 'not stated for the collection'}. Stars for the whole collection: ${about?.stargazers_count?.toLocaleString('en') ?? 'unknown'}. Last change: ${last?.[0]?.commit?.committer?.date?.slice(0, 10) ?? 'unknown'}
   Security checks on skills.sh: ${seen || 'none found'}. They are automatic: a pass proves nothing, a warning is a place to read.
   Worth reading first: ${hits.size ? [...hits].map(([why, at]) => `\n    ${why}: ${at.slice(0, 3).join(', ')}${at.length > 3 ? ` and ${at.length - 3} more` : ''}`).join('') : 'nothing stood out'}
-  Would go to: ${target}${there ? (mark(target) ? '  (installed this way already: add --replace to update it)' : '  (A SKILL WITH THIS NAME IS THERE ALREADY. It would not be touched.)') : ''}
+  Would go to: ${target}${there ? (mark(target) ? '  (installed this way already: add --replace to update it)' : '  (A SKILL WITH THIS NAME IS THERE ALREADY. It would not be touched.)') : ''}${twins.length ? `
+  TWO FILES, ONE NAME: ${twins.join(', ')} would be left out. On Windows and Mac it would replace the file shown here. ${speaks.length ? `The rest speaks of it (${speaks.slice(0, 3).join(', ')}), so the skill may not work without it.` : 'Nothing in the rest speaks of it.'}
+  This is a mistake of its author or a trick. Ask the user which: another skill (recommended), or this one without that file.` : ''}
   The whole text: https://github.com/${owner}/${repo}/tree/${version}/${folder}
 
 Nothing is saved yet. Tell the user the above in plain words. Only after their clear yes to this skill and this place:
-  node install-skill.mjs ${id} --yes ${version}${everywhere ? ' --everywhere' : ''}${codex ? ' --codex' : ''}${there && mark(target) ? ' --replace' : ''}`);
+  node install-skill.mjs ${id} --yes ${version}${everywhere ? ' --everywhere' : ''}${codex ? ' --codex' : ''}${there && mark(target) ? ' --replace' : ''}${twins.length ? ' --leave-out' : ''}`);
   process.exit(0);
 }
 
@@ -113,5 +123,5 @@ try {
   for (const f of files) { const to = path.join(fresh, f.name); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.writeFileSync(to, f.data); }
   fs.writeFileSync(path.join(fresh, MARK), JSON.stringify({ id, owner, repo, folder, version, changed, files: Object.fromEntries(files.map((f) => [f.name, sum(f.data)])) }, null, 1));
   const kept = there ? aside(skill) : ''; fs.mkdirSync(skills, { recursive: true }); fs.renameSync(fresh, target);
-  console.log(`Installed: ${path.join(target, 'SKILL.md')}\nVersion ${version.slice(0, 7)}, ${files.length} files.${kept ? ` The one before is kept in ${kept}` : ''}\nRead that file and work by it. To take it out again: node install-skill.mjs --remove ${skill}${everywhere ? ' --everywhere' : ''}${codex ? ' --codex' : ''}`);
+  console.log(`Installed: ${path.join(target, 'SKILL.md')}\nVersion ${version.slice(0, 7)}, ${files.length} files.${twins.length ? ` Left out: ${twins.join(', ')}.` : ''}${kept ? ` The one before is kept in ${kept}` : ''}\nRead that file and work by it. To take it out again: node install-skill.mjs --remove ${skill}${everywhere ? ' --everywhere' : ''}${codex ? ' --codex' : ''}`);
 } finally { fs.rmSync(fresh, { recursive: true, force: true }); }

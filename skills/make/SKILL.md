@@ -79,7 +79,7 @@ Read `${CLAUDE_SKILL_DIR}/new-feature.md` and `${CLAUDE_SKILL_DIR}/brief.md` com
 
 ## Bug
 
-1. Read the related files and repeat the symptom once. If the cause is not clear after that, pass the symptom and how to reproduce it to `uks:debugger`.
+1. Read the related files and repeat the symptom once. If the cause is not clear after that, pass the symptom, how to reproduce it and every earlier try to mend it to `uks:debugger`.
 2. Show the cause and how you would fix it in a line or two, and ask whether to go ahead.
 3. Pass the cause, the places to fix and the steps to reproduce to `uks:maker`. Have it start with a test that reproduces the bug.
 4. If the fix changes something people see, show it before the checks (a picture, or how to try it) and ask what should be different. Then call `uks:reviewer` and `uks:tester` in one message. Have `tester` repeat the original symptom exactly, and ask `reviewer` whether the same mistake, or another way to reach the same wrong result, is left anywhere near.
@@ -103,7 +103,7 @@ Do this in few round trips. Every one of them reads the whole conversation again
 - **Before you write a fix, answer three questions, and make each answer a test.** Where else does the same mistake sit, in the code next to it and in every other way to the same wrong result? What has it already saved, sent or counted wrongly, and what becomes of that? What looks like the mistake but is ordinary use, and has to go on working?
 - Collect all findings, fix them in one go, then look at the result yourself once: run the tests, or press only what was fixed together with the main way through, in one run, and take a picture if the look changed. What `tester` made happen counts as the test that failed before. Do not repeat it on the old version.
 - **Then have the fixes checked once by someone else.** Send the `reviewer` that found them the list and the files you changed, in the same message in which you start your own last run, so that neither waits for the other. It says "fixed" or "not fixed" for each and looks for what the fixes broke. Leave this out when the fixes were nothing but text or looks, and in small work also when they are about ten lines or less and each has a test that failed before.
-- Fix **up to 2 rounds**. If something is still left, call `uks:debugger` once to find the cause and fix one last time. If it is still there after that, stop and ask the user. Fixing on without knowing the cause only burns tokens.
+- Fix **up to 2 rounds**. If something is still left, call `uks:debugger` once with what was tried and what came of each try, and fix one last time. If it is still there after that, stop and ask the user.
 - If a fix would need a lot more code than the trouble it prevents, look for the plain way out first: leave out the extra that causes it, or refuse the case with a clear message.
 - If you think a finding is wrong, do not drop it silently. Say at the end why it was not fixed.
 
@@ -130,7 +130,7 @@ Do this in few round trips. Every one of them reads the whole conversation again
   - Ask for all of it at once: what exactly and how many, whether it can be brought back, and what you suggest instead, such as moving it into a folder next to it. Until they answer, leave it where it is and finish the rest.
   - No question for what you made yourself in this work, and none for a file the user named in the request to delete it.
 - Do not commit without asking. After a yes, commit with `commit-commands:commit` if it is in your list of skills. Do not push, merge or deploy.
-- Do not install skills or libraries without asking.
+- Do not install skills or new libraries without asking.
 
 ## At the end
 
