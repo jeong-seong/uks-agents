@@ -130,6 +130,17 @@ No. When you ask Claude for something new to be built, it may offer uks in one l
 </details>
 
 <details>
+<summary><b>Can I watch the agents at work?</b></summary>
+
+Yes. The [workroom](https://github.com/jeong-seong/uks-room) is a small window for those who want it. The nine agents appear as characters, and you see who is working on what. uks asks once, with its first question, whether to install it, and never again after a no. It works in Claude Code on your own computer, not in the cloud or in Codex. The text in the window is in Korean.
+
+```
+/plugin install uks-room@uks-agents
+```
+
+</details>
+
+<details>
 <summary><b>What if my tokens run out halfway?</b></summary>
 
 After every part, uks writes into `docs/plans/` what is finished and what comes next. When your allowance is back, open a new conversation and type `/uks go on`. What is finished is not built again.
@@ -189,7 +200,7 @@ uks is text that Claude or Codex reads, plus a few small scripts you can read in
 
 - **Runs** your project's own commands, and a separate, empty Chrome or Edge to press through what was built.
 - **Sends** what you type and the files it reads to Claude or Codex, as always, and search words when it researches. Another AI gets something only after you say yes.
-- **Keeps** the plan and a record of the conversation in your project, and pictures in your temporary folder. It keeps no profile of you.
+- **Keeps** the plan and a record of the conversation in your project, and pictures in your temporary folder. Your one answer about the workroom stays in `~/.claude/plugins/data`. It keeps no profile of you.
 
 [The full list](docs/guide.md#what-it-runs-sends-and-keeps)
 

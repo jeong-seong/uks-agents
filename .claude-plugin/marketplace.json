@@ -10,6 +10,11 @@
       "name": "uks",
       "description": "Turns one line into a full brief by asking, then directs nine subagents and your skills to build, review and run it. You make the decisions.",
       "source": "./"
+    },
+    {
+      "name": "uks-room",
+      "description": "A small window where the nine uks agents appear as characters, so you can see who is working on what. Claude Code on your own computer. The window is in Korean.",
+      "source": { "source": "github", "repo": "jeong-seong/uks-room" }
     }
   ]
 }
