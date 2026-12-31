@@ -156,7 +156,7 @@ You can have a whole app or website looked over, also one that was not made with
 | Worth upgrading | Three to five points: what gets better for whom, and how much work it is |
 | Stays as it is | One to three things that are good and must not get lost |
 
-Nothing is changed before you choose. Then `/uks:make` takes over. With many files, the important ones come first, and what was not looked at is named. This is new in 0.4.1 and has not been tested yet.
+Nothing is changed before you choose. Then `/uks:make` takes over. With many files, the important ones come first, and what was not looked at is named. Tried once on a small screen with four planted bugs: it found all four and changed no file before the choice. `tester` could not press through it, because the test setup blocked that.
 
 ## Safety first
 
@@ -210,7 +210,7 @@ The recommendation stands in a block of its own. Each skill has one line: the pa
 
 You decide what to use, and you do the installing. The builder then reads the skill you picked and follows it.
 
-**Connected services (MCP) are looked at too.** If a design file, a table or a database you have connected holds something this work needs, it stands in the same block. uks first says what it would read there. Writing, sending or publishing there is asked each time. This is new in 0.4.1 and has not been tested yet.
+**Connected services (MCP) are looked at too.** If a design file, a table or a database you have connected holds something this work needs, it stands in the same block. uks first says what it would read there. Writing, sending or publishing there is asked each time. Tried once with a shop's menu: it asked by name what it might read, read only what was allowed and wrote nothing there.
 
 ### Together with the official plugins
 
@@ -314,7 +314,7 @@ Each version built two websites once. An AI played the shop owner and told what 
 
 0.4.1 asked both times and put more of what the owner knows into the result. Still, each version was picked once, so asking more did not always make a nicer page. The repair shop was picked after the versions were known, and with one run each this may be chance.
 
-With a very detailed request (a single calculator screen), both versions built it without asking. So 0.4.1 got a rule that asks first whenever something new is made, even if it is small. The table was measured before that, and the new rule has not been tested yet.
+With a very detailed request (a single calculator screen), both versions built it without asking. So 0.4.1 got a rule that asks first whenever something new is made, even if it is small. The table was measured before that. With the new rule, a detailed request for a calculator screen was tried three times, and all three times it named a fitting skill and waited for the answer.
 
 ### Tests of single agents
 
